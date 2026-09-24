@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { profile, socials } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import Icones from "@/components/Icones/Icones";
@@ -15,9 +16,14 @@ export default function Contact() {
         <h2 className={styles.title}>{t.contact.title}</h2>
         <p className={styles.text}>{t.contact.text}</p>
 
-        <a className={styles.cta} href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
+        <div className={styles.actions}>
+          <Link className={styles.cta} href="/contato">
+            {t.contact.openForm}
+          </Link>
+          <a className={styles.mail} href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+        </div>
 
         <ul className={styles.socials}>
           {socials.map((s) => (

@@ -30,20 +30,42 @@
   margin-top: 1rem;
 }
 
-.cta {
-  display: inline-block;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
   margin-top: 2.25rem;
+}
+
+.cta,
+.mail {
+  display: inline-block;
   padding: 0.9rem 2rem;
-  border: 1px solid $color-primary-light;
   border-radius: $radius;
-  color: $color-text;
   font-family: $font-mono;
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.cta {
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  border: 1px solid transparent;
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
+}
+
+.mail {
+  border: 1px solid $color-primary-light;
+  color: $color-text;
 
   &:hover {
     background: rgba(108, 92, 231, 0.15);
-    transform: translateY(-2px);
   }
 }
 
