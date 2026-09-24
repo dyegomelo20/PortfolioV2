@@ -27,11 +27,26 @@
   }
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.75rem;
+}
+
+.count {
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .chip {
@@ -77,10 +92,13 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 1.1rem 1.25rem;
-  // Sem isso, "React / Next.js" quebra em duas linhas e deixa a
-  // primeira fileira mais alta que a segunda.
+  padding: 1rem 1.15rem;
+  // Sem isso, um nome que quebra em duas linhas deixa a fileira dele
+  // mais alta que as demais.
   min-height: 4.4rem;
+  // A entrada é escalonada pelo índice, vindo do style inline do item.
+  animation: appear 0.35s ease both;
+  animation-delay: calc(var(--index, 0) * 35ms);
 
   // Em duas colunas o ícone ao lado do nome sobra pouca largura e nomes como
   // "PostgreSQL" partem no meio. Empilhado, o texto usa a coluna inteira.
@@ -88,19 +106,53 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
-    padding: 0.85rem;
+    padding: 0.8rem;
     min-height: 0;
   }
 }
 
-.itemIcon {
-  width: 28px;
-  height: 28px;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+}
+
+// Fundo atrás do ícone: dá peso ao cartão, que sem o hover ficava chapado.
+.itemIconTile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(108, 92, 231, 0.12);
+  border: 1px solid rgba(108, 92, 231, 0.2);
   flex-shrink: 0;
 
   @media (max-width: $bp-sm) {
-    width: 24px;
-    height: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+
+.itemIcon {
+  width: 26px;
+  height: 26px;
+
+  @media (max-width: $bp-sm) {
+    width: 22px;
+    height: 22px;
   }
 }
 

@@ -51,6 +51,9 @@ export const translations = {
         data: "Dados",
         devops: "DevOps",
       },
+      // {count} e {total} são trocados pelos números no componente.
+      countAll: "{total} habilidades",
+      countFiltered: "{count} de {total}",
     },
     education: {
       heading: "Formação",
@@ -179,6 +182,8 @@ export const translations = {
         data: "Data",
         devops: "DevOps",
       },
+      countAll: "{total} skills",
+      countFiltered: "{count} of {total}",
     },
     education: {
       heading: "Education",
