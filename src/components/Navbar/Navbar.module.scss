@@ -1,0 +1,197 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $color-border;
+}
+
+.nav {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, $color-primary, $color-accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.brandName {
+  @media (max-width: $bp-sm) {
+    display: none;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+
+  a {
+    position: relative;
+    color: $color-text-muted;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-text;
+    }
+
+    // Sublinhado que cresce sob a seção que está sendo lida.
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.45rem;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, $color-primary-light, $color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    &[data-active="true"] {
+      color: $color-text;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  @media (max-width: $bp-md) {
+    position: absolute;
+    inset: 64px 0 auto 0;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: $color-bg-alt;
+    border-bottom: 1px solid $color-border;
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+
+    &[data-open="true"] {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    // No menu vertical o sublinhado atravessaria a largura toda:
+    // ali o destaque é só a cor.
+    a::after {
+      display: none;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.langToggle {
+  display: inline-flex;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  overflow: hidden;
+
+  button {
+    padding: 0.35rem 0.75rem;
+    background: transparent;
+    border: 0;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &[data-active="true"] {
+      background: linear-gradient(135deg, $color-primary, $color-primary-light);
+      color: #fff;
+    }
+
+    &:not([data-active="true"]):hover {
+      color: $color-text;
+    }
+  }
+}
+
+.toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  position: relative;
+
+  span {
+    position: absolute;
+    inset: 50% 9px auto 9px;
+    height: 2px;
+    background: $color-text;
+    transition: transform 0.2s ease;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: $color-text;
+    }
+
+    &::before {
+      top: -6px;
+    }
+    &::after {
+      top: 6px;
+    }
+
+    &[data-open="true"] {
+      background: transparent;
+
+      &::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      &::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  @media (max-width: $bp-md) {
+    display: block;
+  }
+}

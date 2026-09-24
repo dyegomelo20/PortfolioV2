@@ -1,0 +1,88 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.terminal {
+  @include card;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 30px 80px -40px rgba(108, 92, 231, 0.7);
+}
+
+.bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid $color-border;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $color-border;
+
+    &:first-child {
+      background: $color-primary-light;
+    }
+  }
+}
+
+.screen {
+  margin: 0;
+  padding: 1.1rem;
+  min-height: 250px;
+  font-family: $font-mono;
+  // Acompanha a largura da tela para caber o máximo de linhas inteiras.
+  font-size: clamp(0.68rem, 2.9vw, 0.85rem);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  @media (max-width: $bp-sm) {
+    min-height: 230px;
+  }
+}
+
+.line {
+  display: block;
+  // Recuo pendente: a continuação de uma linha quebrada alinha sob o valor.
+  padding-left: var(--value-column);
+  text-indent: calc(-1 * var(--value-column));
+}
+
+.cmd {
+  color: $color-primary-light;
+}
+
+.muted {
+  color: $color-text-muted;
+}
+
+.ok {
+  color: $color-accent;
+}
+
+.value {
+  color: $color-text;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  vertical-align: -3px;
+  background: $color-primary-light;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

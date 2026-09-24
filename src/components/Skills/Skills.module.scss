@@ -1,0 +1,93 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.skills {
+  @include section;
+}
+
+.inner {
+  @include container;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+
+  .tag {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+  }
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  list-style: none;
+
+  // No celular 180px só cabe uma coluna, deixando cartões largos e vazios.
+  // minmax(0, …) é necessário: com 1fr a trilha não encolhe abaixo do
+  // min-content do cartão e a grade estoura a tela.
+  @media (max-width: $bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.item {
+  @include card;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  // Sem isso, "React / Next.js" quebra em duas linhas e deixa a
+  // primeira fileira mais alta que a segunda.
+  min-height: 4.4rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-primary-light;
+  }
+
+  // Em duas colunas o ícone ao lado do nome sobra pouca largura e nomes como
+  // "PostgreSQL" partem no meio. Empilhado, o texto usa a coluna inteira.
+  @media (max-width: $bp-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    min-height: 0;
+  }
+}
+
+.itemIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  @media (max-width: $bp-sm) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.itemName {
+  font-weight: 600;
+  min-width: 0;
+  // "break-word" e não "anywhere": só parte a palavra em último caso, senão
+  // sai "JavaScri/pt". Quem impede o estouro é o minmax(0, …) da grade.
+  overflow-wrap: break-word;
+
+  @media (max-width: $bp-sm) {
+    font-size: 0.85rem;
+  }
+}

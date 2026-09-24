@@ -1,0 +1,223 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.page {
+  padding-block: 3rem 5rem;
+  min-height: 100vh;
+}
+
+.inner {
+  @include container;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.header {
+  max-width: 760px;
+}
+
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-bottom: 1rem;
+
+  li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: $font-mono;
+    color: $color-accent;
+    border: 1px solid rgba(0, 212, 180, 0.4);
+    background: rgba(0, 212, 180, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, $color-text, $color-primary-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  margin-top: 1.25rem;
+  color: $color-text-muted;
+  font-size: 1.1rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin-top: 1.75rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    color: $color-primary-light;
+    background: rgba(108, 92, 231, 0.12);
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+}
+
+.techIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: $radius;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
+}
+
+.secondary {
+  border: 1px solid $color-border;
+  color: $color-text;
+
+  &:hover {
+    border-color: $color-primary-light;
+  }
+}
+
+.btnIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.previewSection {
+  margin-top: 4rem;
+}
+
+.previewTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.browser {
+  @include card;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: $color-bg-alt;
+  border-bottom: 1px solid $color-border;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $color-border;
+
+  &[data-c="r"] {
+    background: #ff5f56;
+  }
+  &[data-c="y"] {
+    background: #ffbd2e;
+  }
+  &[data-c="g"] {
+    background: #27c93f;
+  }
+}
+
+.url {
+  margin-left: 0.75rem;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  color: $color-text-muted;
+}
+
+.iframe {
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  border: 0;
+  background: #fff;
+  display: block;
+}
+
+.previewNote {
+  margin-top: 1rem;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+
+  a {
+    color: $color-accent;
+    text-decoration: underline;
+  }
+}
+
+.noPreview {
+  @include card;
+  margin-top: 4rem;
+  padding: 2.5rem;
+  text-align: center;
+  color: $color-text-muted;
+
+  a {
+    display: inline-block;
+    margin-top: 1rem;
+    color: $color-accent;
+    font-weight: 600;
+
+    &:hover {
+      color: $color-primary-light;
+    }
+  }
+}

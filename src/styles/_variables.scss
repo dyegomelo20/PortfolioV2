@@ -1,0 +1,23 @@
+// Paleta de cores
+$color-bg: #0a0a0f;
+$color-bg-alt: #12121a;
+$color-surface: #1a1a24;
+$color-border: #2a2a38;
+$color-text: #e7e7ee;
+$color-text-muted: #9a9aae;
+$color-primary: #6c5ce7;
+$color-primary-light: #8c7dff;
+$color-accent: #00d4b4;
+
+// Tipografia
+$font-sans: var(--font-geist-sans), system-ui, sans-serif;
+$font-mono: var(--font-geist-mono), monospace;
+
+// Layout
+$max-width: 1100px;
+$radius: 14px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;

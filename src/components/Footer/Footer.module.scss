@@ -1,0 +1,14 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.footer {
+  border-top: 1px solid $color-border;
+  padding-block: 2rem;
+}
+
+.inner {
+  @include container;
+  text-align: center;
+  color: $color-text-muted;
+  font-size: 0.9rem;
+}

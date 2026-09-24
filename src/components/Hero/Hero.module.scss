@@ -1,0 +1,165 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: 50%;
+
+    @media (min-width: $bp-lg) {
+      left: 25%;
+    }
+    width: 700px;
+    height: 700px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      circle,
+      rgba(108, 92, 231, 0.25),
+      transparent 60%
+    );
+    filter: blur(20px);
+    pointer-events: none;
+  }
+}
+
+.inner {
+  @include container;
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  text-align: center;
+
+  // A partir do desktop o terminal ocupa a coluna da direita.
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+    text-align: left;
+  }
+}
+
+.terminalSlot {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+
+  @media (min-width: $bp-lg) {
+    margin-inline: 0;
+  }
+}
+
+.greeting {
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.name {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, $color-text, $color-primary-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.role {
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 600;
+  color: $color-text-muted;
+  margin-top: 0.5rem;
+}
+
+.tagline {
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+
+  @media (min-width: $bp-lg) {
+    margin-inline: 0;
+  }
+  color: $color-text-muted;
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+
+  @media (min-width: $bp-lg) {
+    justify-content: flex-start;
+  }
+}
+
+.primary,
+.secondary {
+  padding: 0.85rem 1.75rem;
+  border-radius: $radius;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
+}
+
+.secondary {
+  border: 1px solid $color-border;
+  color: $color-text;
+
+  &:hover {
+    border-color: $color-primary-light;
+  }
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin-top: 2.5rem;
+
+  @media (min-width: $bp-lg) {
+    justify-content: flex-start;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $color-text-muted;
+    font-size: 0.9rem;
+    font-family: $font-mono;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      color: $color-text;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+}

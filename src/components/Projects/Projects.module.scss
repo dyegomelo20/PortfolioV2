@@ -1,0 +1,211 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.projects {
+  @include section;
+  background: $color-bg-alt;
+}
+
+.inner {
+  @include container;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+
+  .tag {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  // A inclinação vem do JS (transform inline); aqui só suavizamos a volta.
+  transition: transform 0.15s ease-out, border-color 0.2s ease;
+
+  &:hover {
+    border-color: $color-primary-light;
+  }
+
+  &[data-featured="true"] {
+    border-color: rgba(108, 92, 231, 0.5);
+  }
+}
+
+.banner {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: $color-surface;
+}
+
+.featured {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: $font-mono;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+
+  li {
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: $font-mono;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid;
+
+    &[data-variant="done"] {
+      color: $color-accent;
+      border-color: rgba(0, 212, 180, 0.4);
+      background: rgba(0, 212, 180, 0.1);
+    }
+    &[data-variant="live"] {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.4);
+      background: rgba(74, 222, 128, 0.1);
+    }
+    &[data-variant="wip"] {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.1);
+    }
+    &[data-variant="default"] {
+      color: $color-text-muted;
+      border-color: $color-border;
+    }
+  }
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  a {
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary-light;
+    }
+  }
+}
+
+.cardDesc {
+  color: $color-text-muted;
+  font-size: 0.92rem;
+
+  // Limita a 3 linhas na home; texto completo na página do projeto.
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $color-primary-light;
+    background: rgba(108, 92, 231, 0.12);
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+  }
+}
+
+.techIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.cardLinks {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid $color-border;
+
+  a {
+    font-size: 0.88rem;
+    font-family: $font-mono;
+    color: $color-text-muted;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+}
+
+.detailLink {
+  color: $color-text !important;
+  font-weight: 600;
+
+  &:hover {
+    color: $color-primary-light !important;
+  }
+}
+
+.demoLink {
+  margin-left: auto;
+  color: $color-accent !important;
+
+  &:hover {
+    color: $color-primary-light !important;
+  }
+}
