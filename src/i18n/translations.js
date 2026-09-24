@@ -43,6 +43,14 @@ export const translations = {
     },
     skills: {
       heading: "Habilidades",
+      filterLabel: "Filtrar habilidades",
+      filters: {
+        all: "Todas",
+        front: "Front-end",
+        back: "Back-end",
+        data: "Dados",
+        devops: "DevOps",
+      },
     },
     education: {
       heading: "Formação",
@@ -163,6 +171,14 @@ export const translations = {
     },
     skills: {
       heading: "Skills",
+      filterLabel: "Filter skills",
+      filters: {
+        all: "All",
+        front: "Front-end",
+        back: "Back-end",
+        data: "Data",
+        devops: "DevOps",
+      },
     },
     education: {
       heading: "Education",

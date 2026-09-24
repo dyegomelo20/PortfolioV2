@@ -1,12 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { skills } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import Icones from "@/components/Icones/Icones";
 import styles from "./Skills.module.scss";
 
+// Ordem dos botões. "all" não é uma categoria dos dados: mostra tudo.
+const FILTERS = ["all", "front", "back", "data", "devops"];
+
 export default function Skills() {
   const { t } = useLanguage();
+  const [filter, setFilter] = useState("all");
+
+  const visible =
+    filter === "all"
+      ? skills
+      : skills.filter((skill) => skill.category === filter);
 
   return (
     <section id="skills" className={styles.skills}>
@@ -16,8 +26,23 @@ export default function Skills() {
           <h2>{t.skills.heading}</h2>
         </header>
 
+        <div className={styles.filters} role="group" aria-label={t.skills.filterLabel}>
+          {FILTERS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={styles.chip}
+              data-active={filter === key}
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+            >
+              {t.skills.filters[key]}
+            </button>
+          ))}
+        </div>
+
         <ul className={styles.list}>
-          {skills.map((skill) => (
+          {visible.map((skill) => (
             <li key={skill.name} className={styles.item}>
               <Icones type={skill.icon} className={styles.itemIcon} />
               <span className={styles.itemName}>{skill.name}</span>

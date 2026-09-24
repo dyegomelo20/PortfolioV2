@@ -49,16 +49,19 @@ export const navLinks = [
   { key: "contato", href: "#contato" },
 ];
 
+// "category" alimenta os filtros da seção: front | back | data | devops.
+// Os rótulos dos filtros ficam nas traduções (skills.filters).
 export const skills = [
-  { name: "JavaScript", icon: "javascript" },
-  { name: "React / Next.js", icon: "react" },
-  { name: "Node.js", icon: "node.js" },
-  { name: "TypeScript", icon: "typescript" },
-  { name: "SCSS / CSS", icon: "sass" },
-  { name: "Laravel", icon: "laravel" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "Docker", icon: "docker" },
-  { name: "Git / GitHub", icon: "git" },
+  { name: "JavaScript", icon: "javascript", category: "front" },
+  { name: "React", icon: "react", category: "front" },
+  { name: "Next.js", icon: "next.js", category: "front" },
+  { name: "TypeScript", icon: "typescript", category: "front" },
+  { name: "SCSS / CSS", icon: "sass", category: "front" },
+  { name: "Node.js", icon: "node.js", category: "back" },
+  { name: "Laravel", icon: "laravel", category: "back" },
+  { name: "PostgreSQL", icon: "postgresql", category: "data" },
+  { name: "Docker", icon: "docker", category: "devops" },
+  { name: "Git / GitHub", icon: "git", category: "devops" },
 ];
 
 export const education = [
