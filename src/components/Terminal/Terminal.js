@@ -50,15 +50,24 @@ export default function Terminal() {
     ];
   }, [lang, t]);
 
-  // Digita caractere a caractere; reinicia quando o idioma muda.
+  // Zera o texto já digitado quando o idioma muda, senão as linhas antigas
+  // ficariam na tela até a nova digitação alcançá-las. O ajuste vai aqui na
+  // renderização, e não no efeito: setState no corpo de um efeito encadeia
+  // renderizações (https://react.dev/learn/you-might-not-need-an-effect).
+  const [typedFor, setTypedFor] = useState(lines);
+
+  if (typedFor !== lines) {
+    setTypedFor(lines);
+    setTyped({ line: 0, chars: 0 });
+  }
+
+  // Digita caractere a caractere; recomeça quando "lines" muda.
   useEffect(() => {
     if (instant) return;
 
     let line = 0;
     let chars = 0;
     let timer;
-
-    setTyped({ line: 0, chars: 0 });
 
     const tick = () => {
       const current = lines[line];
