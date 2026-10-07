@@ -4,7 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { profile, socials } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import Icones from "@/components/Icones/Icones";
+import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import styles from "./contato.module.scss";
 
@@ -29,6 +31,7 @@ export default function ContatoView() {
   const [feedback, setFeedback] = useState({});
 
   const c = t.contactPage;
+  useDocumentTitle(`${c.eyebrow} — ${profile.name}`);
 
   const update = (field) => (event) => {
     const { value } = event.target;
@@ -88,6 +91,7 @@ export default function ContatoView() {
 
   return (
     <>
+      <Navbar />
       <main className={styles.page}>
         <div className={styles.inner}>
           <Link href="/" className={styles.back}>

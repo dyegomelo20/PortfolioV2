@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import Icones from "@/components/Icones/Icones";
+import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import styles from "./projeto.module.scss";
 
 export default function ProjetoView({ project }) {
   const { lang, t } = useLanguage();
+  useDocumentTitle(`${project.title[lang]} — ${t.projectPage.titleSuffix}`);
 
   return (
     <>
+      <Navbar />
       <main className={styles.page}>
         <div className={styles.inner}>
           <Link href="/#projetos" className={styles.back}>

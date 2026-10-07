@@ -2,12 +2,14 @@
 
 import { profile, socials } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import Icones from "@/components/Icones/Icones";
 import Terminal from "@/components/Terminal/Terminal";
 import styles from "./Hero.module.scss";
 
 export default function Hero() {
   const { lang, t } = useLanguage();
+  useDocumentTitle(`${profile.name} — ${profile.role[lang]}`);
 
   return (
     <section id="inicio" className={styles.hero}>

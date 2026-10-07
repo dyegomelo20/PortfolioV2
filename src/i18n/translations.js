@@ -76,6 +76,7 @@ export const translations = {
     },
     projectPage: {
       back: "← Voltar aos projetos",
+      titleSuffix: "Projeto",
       previewTitle: "Prévia do site",
       previewNoteA:
         "A prévia roda o site real dentro de um quadro. Caso ele não apareça (alguns sites bloqueiam exibição em iframe), ",
@@ -206,6 +207,7 @@ export const translations = {
     },
     projectPage: {
       back: "← Back to projects",
+      titleSuffix: "Project",
       previewTitle: "Site preview",
       previewNoteA:
         "The preview runs the real site inside a frame. If it doesn't show up (some sites block iframe embedding), ",
