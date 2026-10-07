@@ -8,10 +8,8 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import Icones from "@/components/Icones/Icones";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import { validateContact } from "@/lib/contato";
 import styles from "./contato.module.scss";
-
-const MIN_MESSAGE = 10;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Só para exibição: tira protocolo, "www." e a query de rastreio que alguns
 // perfis carregam (o link continua apontando para a URL completa).
@@ -29,6 +27,9 @@ export default function ContatoView() {
   const [errors, setErrors] = useState({});
   const [composed, setComposed] = useState(null);
   const [feedback, setFeedback] = useState({});
+  // idle → sending → sent | error. No erro, a mensagem montada vira o plano B.
+  const [status, setStatus] = useState("idle");
+  const [honeypot, setHoneypot] = useState("");
 
   const c = t.contactPage;
   useDocumentTitle(`${c.eyebrow} — ${profile.name}`);
@@ -42,22 +43,42 @@ export default function ContatoView() {
 
   const validate = () => {
     const found = {};
-    if (values.name.trim().length < 2) found.name = c.errors.name;
-    if (!EMAIL_PATTERN.test(values.email.trim())) found.email = c.errors.email;
-    if (values.message.trim().length < MIN_MESSAGE) {
-      found.message = c.errors.message;
+    for (const field of Object.keys(validateContact(values))) {
+      found[field] = c.errors[field];
     }
     return found;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (status === "sending") return;
 
     const found = validate();
     setErrors(found);
+    setComposed(null);
 
     if (Object.keys(found).length) {
-      setComposed(null);
+      setStatus("idle");
+      return;
+    }
+
+    setStatus("sending");
+
+    let sent = false;
+    try {
+      const response = await fetch("/api/contato", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website: honeypot }),
+      });
+      sent = response.ok;
+    } catch {
+      // Sem rede: cai no plano B abaixo.
+    }
+
+    if (sent) {
+      setStatus("sent");
+      setValues(EMPTY);
       return;
     }
 
@@ -66,6 +87,7 @@ export default function ContatoView() {
     const email = values.email.trim();
     const message = values.message.trim();
 
+    setStatus("error");
     setComposed({
       body: `${c.subjectLabel}: ${subject}\n${c.nameLabel}: ${name} <${email}>\n\n${message}`,
       mailto: `mailto:${profile.email}?subject=${encodeURIComponent(
@@ -240,9 +262,34 @@ export default function ContatoView() {
                   )}
                 </div>
 
-                <button type="submit" className={styles.submit}>
-                  {c.submit}
+                {/* Armadilha para robôs: fora da tela e fora da navegação. */}
+                <div className={styles.honeypot} aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(event) => setHoneypot(event.target.value)}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className={styles.submit}
+                  disabled={status === "sending"}
+                >
+                  {status === "sending" ? c.sending : c.submit}
                 </button>
+
+                {status === "sent" && (
+                  <div className={styles.result} role="status">
+                    <p>
+                      <strong>{c.sentTitle}</strong> {c.sentText}
+                    </p>
+                  </div>
+                )}
 
                 {composed && (
                   <div className={styles.result} role="status">

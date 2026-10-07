@@ -266,9 +266,25 @@
     transform: translateY(-2px);
   }
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+  }
+
   @media (max-width: $bp-sm) {
     justify-self: stretch;
   }
+}
+
+// Campo-armadilha anti-spam: fora da tela, mas não display:none, que alguns
+// robôs detectam e pulam.
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .result {

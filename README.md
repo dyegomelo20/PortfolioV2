@@ -18,6 +18,25 @@ npm run build    # build de produção
 npm start        # roda o build de produção
 ```
 
+## Formulário de contato (Discord ou Resend)
+
+O formulário de `/contato` envia pela rota `POST /api/contato`. O destino é um
+canal do Discord (via webhook) ou um e-mail (via [Resend](https://resend.com));
+se as duas variáveis estiverem definidas, vale o Discord. Configure no `.env`
+(já ignorado pelo git) e também nas variáveis de ambiente da hospedagem:
+
+| Variável              | Obrigatória      | Para quê                                                          |
+| --------------------- | ---------------- | ----------------------------------------------------------------- |
+| `DISCORD_WEBHOOK_URL` | uma das duas     | URL do webhook do canal (Discord → Integrações → Webhooks).       |
+| `RESEND_API_KEY`      | uma das duas     | Chave da API do Resend (`re_...`).                                |
+| `CONTACT_TO`     | não         | Quem recebe. Padrão: `profile.email` de `src/data/portfolio.js`.         |
+| `CONTACT_FROM`   | não         | Remetente. Padrão: `onboarding@resend.dev`, que exige domínio verificado para mudar. |
+
+Sem domínio verificado, o Resend só entrega para o e-mail dono da conta.
+Sem nenhuma das duas, a rota responde 503 e o formulário oferece copiar o
+texto ou abrir no app de e-mail. A hospedagem precisa rodar o servidor do
+Next (ex.: Vercel); exportação estática não serve.
+
 ## Estrutura
 
 ```
