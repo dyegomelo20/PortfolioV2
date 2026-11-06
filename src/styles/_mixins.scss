@@ -21,6 +21,11 @@
   border-radius: $radius;
 }
 
+// Fundo de botões e chips com texto branco (contraste >= 4.5:1 em todo o degradê).
+@mixin gradient-primary {
+  background: linear-gradient(135deg, $color-primary-dark, $color-primary);
+}
+
 @mixin focus-ring {
   outline: 2px solid $color-primary-light;
   outline-offset: 2px;

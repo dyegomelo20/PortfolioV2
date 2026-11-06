@@ -135,6 +135,8 @@ export const translations = {
       always: "sempre",
     },
     langToggle: "Mudar idioma",
+    navLabel: "Navegação principal",
+    menuLabel: "Menu de navegação",
   },
   en: {
     nav: {
@@ -270,5 +272,7 @@ export const translations = {
       always: "always",
     },
     langToggle: "Change language",
+    navLabel: "Main navigation",
+    menuLabel: "Navigation menu",
   },
 };

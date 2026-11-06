@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, profile } from "@/data/portfolio";
@@ -25,6 +25,21 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const observed = useActiveSection(SECTION_IDS);
   const active = isHome ? observed : sectionForPath(pathname);
+  const toggleRef = useRef(null);
+
+  // Com o menu aberto, Esc fecha e devolve o foco ao botão que o abriu.
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   // Na home as âncoras só rolam a página; fora dela, voltam à home na seção.
   const Anchor = isHome ? "a" : Link;
@@ -38,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header className={styles.header}>
-      <nav className={styles.nav} aria-label="Navegação principal">
+      <nav className={styles.nav} aria-label={t.navLabel}>
         <Anchor
           href={hrefFor("#inicio")}
           className={styles.brand}
@@ -48,7 +63,7 @@ export default function Navbar() {
           <span className={styles.brandName}>{profile.name}</span>
         </Anchor>
 
-        <ul className={styles.links} data-open={open}>
+        <ul id="menu-principal" className={styles.links} data-open={open}>
           {navLinks.map((link) => {
             const isActive = active === link.href.replace("#", "");
 
@@ -92,9 +107,12 @@ export default function Navbar() {
           </div>
 
           <button
+            ref={toggleRef}
+            type="button"
             className={styles.toggle}
             aria-expanded={open}
-            aria-label="Menu"
+            aria-controls="menu-principal"
+            aria-label={t.menuLabel}
             onClick={() => setOpen((v) => !v)}
           >
             <span data-open={open} />

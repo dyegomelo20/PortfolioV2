@@ -95,12 +95,23 @@
     transform: translateY(-150%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+    // visibility tira os links fechados do Tab; o atraso deixa a animação
+    // de saída terminar antes de esconder.
+    visibility: hidden;
+    transition: transform 0.25s ease, opacity 0.25s ease,
+      visibility 0s linear 0.25s;
 
     &[data-open="true"] {
       transform: translateY(0);
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    a {
+      display: block;
+      padding-block: 0.5rem;
     }
 
     // No menu vertical o sublinhado atravessaria a largura toda:
@@ -134,7 +145,7 @@
     transition: background 0.2s ease, color 0.2s ease;
 
     &[data-active="true"] {
-      background: linear-gradient(135deg, $color-primary, $color-primary-light);
+      @include gradient-primary;
       color: #fff;
     }
 
@@ -146,8 +157,8 @@
 
 .toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid $color-border;
   border-radius: 10px;
@@ -155,7 +166,7 @@
 
   span {
     position: absolute;
-    inset: 50% 9px auto 9px;
+    inset: 50% 11px auto 11px;
     height: 2px;
     background: $color-text;
     transition: transform 0.2s ease;

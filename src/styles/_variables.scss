@@ -7,6 +7,10 @@ $color-text: #e7e7ee;
 $color-text-muted: #9a9aae;
 $color-primary: #6c5ce7;
 $color-primary-light: #8c7dff;
+// Início dos degradês com texto branco: sobre o $color-primary-light o branco
+// não chega a 4.5:1.
+$color-primary-dark: #5b4bd6;
+$color-danger: #ff8fa3;
 $color-accent: #00d4b4;
 
 // Tipografia

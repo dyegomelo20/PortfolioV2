@@ -21,6 +21,10 @@ const EMPTY = { name: "", email: "", subject: "freelance", message: "" };
 // Tempo até o botão voltar do aviso de "copiado" para o rótulo original.
 const FEEDBACK_MS = 1800;
 
+// Ordem visual dos campos validados e o id de cada um no DOM.
+const FIELD_ORDER = ["name", "email", "message"];
+const FIELD_IDS = { name: "nome", email: "email", message: "mensagem" };
+
 export default function ContatoView() {
   const { lang, t } = useLanguage();
   const [values, setValues] = useState(EMPTY);
@@ -59,6 +63,10 @@ export default function ContatoView() {
 
     if (Object.keys(found).length) {
       setStatus("idle");
+      // Leva o foco ao primeiro campo com erro: no celular a mensagem pode
+      // estar fora da tela, e o leitor de tela anuncia o erro ligado ao campo.
+      const first = FIELD_ORDER.find((field) => found[field]);
+      document.getElementById(FIELD_IDS[first])?.focus();
       return;
     }
 
@@ -284,16 +292,30 @@ export default function ContatoView() {
                 </button>
 
                 {status === "sent" && (
-                  <div className={styles.result} role="status">
+                  <div
+                    className={styles.result}
+                    data-variant="success"
+                    role="status"
+                  >
                     <p>
+                      <span className={styles.resultIcon} aria-hidden="true">
+                        ✓
+                      </span>
                       <strong>{c.sentTitle}</strong> {c.sentText}
                     </p>
                   </div>
                 )}
 
                 {composed && (
-                  <div className={styles.result} role="status">
+                  <div
+                    className={styles.result}
+                    data-variant="error"
+                    role="alert"
+                  >
                     <p>
+                      <span className={styles.resultIcon} aria-hidden="true">
+                        !
+                      </span>
                       <strong>{c.resultTitle}</strong> {c.resultText}
                     </p>
                     <pre className={styles.preview}>{composed.body}</pre>

@@ -54,7 +54,7 @@
 }
 
 .cta {
-  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  @include gradient-primary;
   border: 1px solid transparent;
   color: #fff;
   box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
