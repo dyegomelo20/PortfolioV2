@@ -26,6 +26,39 @@
   background: linear-gradient(135deg, $color-primary-dark, $color-primary);
 }
 
+// Título com degradê no texto. No modo de alto contraste o texto transparente
+// sumiria: ali volta a ser texto comum na cor do sistema.
+@mixin gradient-text {
+  background: linear-gradient(135deg, $color-text, $color-primary-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  @media (forced-colors: active) {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+// Cabeçalho das seções da home: "01." em mono + h2.
+@mixin section-heading($margin-bottom: 2.5rem) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: $margin-bottom;
+
+  .tag {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+  }
+}
+
 // Cores dos badges de status, conforme o data-variant de lib/status.js.
 @mixin status-variants {
   &[data-variant="done"] {

@@ -10,21 +10,7 @@
 }
 
 .heading {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 2.5rem;
-
-  .tag {
-    color: $color-accent;
-    font-family: $font-mono;
-    font-size: 1rem;
-  }
-
-  h2 {
-    font-size: clamp(1.75rem, 5vw, 2.25rem);
-    font-weight: 700;
-  }
+  @include section-heading;
 }
 
 .grid {

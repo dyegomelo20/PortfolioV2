@@ -60,7 +60,7 @@
 .code {
   margin: 0;
   padding: 1.5rem;
-  background: #0d0d14;
+  background: $color-code-bg;
   font-family: $font-mono;
   // Acompanha a largura da coluna para o código não estourar o card.
   font-size: clamp(0.76rem, 1.5vw, 0.9rem);

@@ -6,7 +6,7 @@
   width: 100%;
   overflow: hidden;
   text-align: left;
-  box-shadow: 0 30px 80px -40px rgba(108, 92, 231, 0.7);
+  box-shadow: 0 30px 80px -40px rgba($color-primary, 0.7);
 }
 
 .bar {
@@ -32,8 +32,9 @@
   padding: 1.1rem;
   min-height: 250px;
   font-family: $font-mono;
-  // Acompanha a largura da tela para caber o máximo de linhas inteiras.
-  font-size: clamp(0.68rem, 2.9vw, 0.85rem);
+  // Acompanha a largura da tela para caber o máximo de linhas inteiras,
+  // sem descer de 12px.
+  font-size: clamp(0.75rem, 2.9vw, 0.85rem);
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;

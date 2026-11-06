@@ -56,8 +56,8 @@
 .cta {
   @include gradient-primary;
   border: 1px solid transparent;
-  color: #fff;
-  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
+  color: $color-white;
+  box-shadow: 0 10px 30px -10px rgba($color-primary, 0.6);
 }
 
 .mail {
@@ -65,7 +65,7 @@
   color: $color-text;
 
   &:hover {
-    background: rgba(108, 92, 231, 0.15);
+    background: rgba($color-primary, 0.15);
   }
 }
 

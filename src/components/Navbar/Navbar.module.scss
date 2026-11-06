@@ -50,7 +50,7 @@
   height: 34px;
   border-radius: 10px;
   background: linear-gradient(135deg, $color-primary, $color-accent);
-  color: #fff;
+  color: $color-white;
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -66,6 +66,12 @@
   align-items: center;
   gap: 1.75rem;
   list-style: none;
+
+  // Entre o tablet e o desktop a barra fica apertada (sobram ~20px a 780px):
+  // links mais próximos dão folga à marca e ao seletor de idioma.
+  @media (min-width: $bp-md + 1) and (max-width: $bp-lg) {
+    gap: 1.25rem;
+  }
 
   a {
     position: relative;
@@ -171,7 +177,7 @@
 
     &[data-active="true"] {
       @include gradient-primary;
-      color: #fff;
+      color: $color-white;
     }
 
     &:not([data-active="true"]):hover {

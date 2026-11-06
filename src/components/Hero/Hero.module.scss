@@ -4,6 +4,8 @@
 .hero {
   position: relative;
   min-height: calc(100vh - 64px);
+  // svh: no celular não salta quando a barra do navegador aparece ou some.
+  min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -22,7 +24,7 @@
     transform: translateX(-50%);
     background: radial-gradient(
       circle,
-      rgba(108, 92, 231, 0.25),
+      rgba($color-primary, 0.25),
       transparent 60%
     );
     filter: blur(20px);
@@ -68,10 +70,7 @@
   font-weight: 800;
   line-height: 1.05;
   margin-top: 0.5rem;
-  background: linear-gradient(135deg, $color-text, $color-primary-light);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  @include gradient-text;
 }
 
 .role {
@@ -118,8 +117,8 @@
 
 .primary {
   @include gradient-primary;
-  color: #fff;
-  box-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.6);
+  color: $color-white;
+  box-shadow: 0 10px 30px -10px rgba($color-primary, 0.6);
 }
 
 .secondary {

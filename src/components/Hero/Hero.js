@@ -17,7 +17,8 @@ export default function Hero() {
         <div className={styles.intro}>
           <p className={styles.greeting}>{t.hero.greeting}</p>
           <h1 className={styles.name}>{profile.name}</h1>
-          <h2 className={styles.role}>{profile.role[lang]}</h2>
+          {/* Parágrafo, não h2: o cargo é subtítulo, não abre uma seção. */}
+          <p className={styles.role}>{profile.role[lang]}</p>
           <p className={styles.tagline}>{profile.tagline[lang]}</p>
 
           <div className={styles.actions}>
@@ -36,10 +37,10 @@ export default function Hero() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.name}
                 >
                   <Icones type={s.icon} className={styles.icon} />
                   <span>{s.name}</span>
+                  <span className="sr-only"> {t.newTab}</span>
                 </a>
               </li>
             ))}

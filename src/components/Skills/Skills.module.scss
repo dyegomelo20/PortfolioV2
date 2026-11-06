@@ -9,22 +9,9 @@
   @include container;
 }
 
+// Margem menor que nas outras seções: os filtros logo abaixo já separam.
 .heading {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-
-  .tag {
-    color: $color-accent;
-    font-family: $font-mono;
-    font-size: 1rem;
-  }
-
-  h2 {
-    font-size: clamp(1.75rem, 5vw, 2.25rem);
-    font-weight: 700;
-  }
+  @include section-heading(1.5rem);
 }
 
 .controls {
@@ -69,7 +56,7 @@
   &[data-active="true"] {
     @include gradient-primary;
     border-color: transparent;
-    color: #fff;
+    color: $color-white;
   }
 }
 
@@ -136,8 +123,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(108, 92, 231, 0.12);
-  border: 1px solid rgba(108, 92, 231, 0.2);
+  background: rgba($color-primary, 0.12);
+  border: 1px solid rgba($color-primary, 0.2);
   flex-shrink: 0;
 
   @media (max-width: $bp-sm) {

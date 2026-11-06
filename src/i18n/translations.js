@@ -38,7 +38,7 @@ export const translations = {
       heading: "Projetos em destaque",
       featured: "★ Destaque",
       detail: "Detalhes",
-      code: "Código",
+      code: "Código ↗",
       online: "Ver online ↗",
     },
     skills: {
@@ -82,9 +82,9 @@ export const translations = {
         "A prévia roda o site real dentro de um quadro. Caso ele não apareça (alguns sites bloqueiam exibição em iframe), ",
       previewNoteLink: "abra em uma nova aba",
       accessSite: "Acessar site ↗",
-      viewCode: "Ver código",
+      viewCode: "Ver código ↗",
       noPreview: "Este projeto ainda não possui um link de deploy disponível.",
-      viewOnGithub: "Ver o código no GitHub →",
+      viewOnGithub: "Ver o código no GitHub ↗",
     },
     contactPage: {
       back: "← Voltar ao início",
@@ -117,7 +117,7 @@ export const translations = {
       submit: "Enviar mensagem",
       sending: "Enviando…",
       errors: {
-        name: "Informe seu nome.",
+        name: "Informe seu nome (mínimo de 2 letras).",
         email: "Digite um e-mail válido, como voce@email.com.",
         subject: "Escolha um assunto.",
         message: "Escreva entre 10 e 5000 caracteres.",
@@ -139,6 +139,7 @@ export const translations = {
     navLabel: "Navegação principal",
     menuLabel: "Menu de navegação",
     skipLink: "Pular para o conteúdo",
+    newTab: "(abre em nova aba)",
   },
   en: {
     nav: {
@@ -178,7 +179,7 @@ export const translations = {
       heading: "Featured projects",
       featured: "★ Featured",
       detail: "Details",
-      code: "Code",
+      code: "Code ↗",
       online: "View live ↗",
     },
     skills: {
@@ -221,9 +222,9 @@ export const translations = {
         "The preview runs the real site inside a frame. If it doesn't show up (some sites block iframe embedding), ",
       previewNoteLink: "open it in a new tab",
       accessSite: "Visit site ↗",
-      viewCode: "View code",
+      viewCode: "View code ↗",
       noPreview: "This project doesn't have a deploy link available yet.",
-      viewOnGithub: "View the code on GitHub →",
+      viewOnGithub: "View the code on GitHub ↗",
     },
     contactPage: {
       back: "← Back to home",
@@ -256,7 +257,7 @@ export const translations = {
       submit: "Send message",
       sending: "Sending…",
       errors: {
-        name: "Please enter your name.",
+        name: "Please enter your name (at least 2 letters).",
         email: "Enter a valid email, like you@email.com.",
         subject: "Pick a subject.",
         message: "Write between 10 and 5000 characters.",
@@ -278,5 +279,6 @@ export const translations = {
     navLabel: "Main navigation",
     menuLabel: "Navigation menu",
     skipLink: "Skip to content",
+    newTab: "(opens in a new tab)",
   },
 };

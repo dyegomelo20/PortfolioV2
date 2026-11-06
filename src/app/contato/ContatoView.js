@@ -173,6 +173,10 @@ export default function ContatoView() {
                     rel="noopener noreferrer"
                   >
                     {c.open}
+                    <span className="sr-only">
+                      {" "}
+                      {social.name} {t.newTab}
+                    </span>
                   </a>
                 </div>
               ))}
@@ -192,7 +196,12 @@ export default function ContatoView() {
               <h2 className={styles.sectionTitle}>{c.formTitle}</h2>
               <p className={styles.formNote}>{c.formNote}</p>
 
-              <form className={styles.form} onSubmit={handleSubmit} noValidate>
+              <form
+                className={styles.form}
+                onSubmit={handleSubmit}
+                noValidate
+                aria-busy={status === "sending"}
+              >
                 <p className={styles.requiredHint}>
                   <span className={styles.req} aria-hidden="true">
                     *
@@ -320,6 +329,9 @@ export default function ContatoView() {
                   className={styles.submit}
                   disabled={status === "sending"}
                 >
+                  {status === "sending" && (
+                    <span className={styles.spinner} aria-hidden="true" />
+                  )}
                   {status === "sending" ? c.sending : c.submit}
                 </button>
 

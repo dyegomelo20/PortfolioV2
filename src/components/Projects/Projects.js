@@ -19,7 +19,8 @@ export default function Projects() {
   const reduced = useReducedMotion();
 
   const tilt = (event) => {
-    if (reduced) return;
+    // Só com mouse: no toque o cartão inclinava e ficava torto até soltar.
+    if (reduced || event.pointerType !== "mouse") return;
     const card = event.currentTarget;
     const rect = card.getBoundingClientRect();
     const rx = ((event.clientY - rect.top) / rect.height - 0.5) * -TILT;
@@ -98,6 +99,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                     >
                       {t.projects.code}
+                      <span className="sr-only"> {t.newTab}</span>
                     </a>
                   )}
                   {project.deploy && (
@@ -108,6 +110,7 @@ export default function Projects() {
                       className={styles.demoLink}
                     >
                       {t.projects.online}
+                      <span className="sr-only"> {t.newTab}</span>
                     </a>
                   )}
                 </div>

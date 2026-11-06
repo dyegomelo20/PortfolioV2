@@ -32,10 +32,10 @@ export default function Contact() {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={s.name}
               >
                 <Icones type={s.icon} className={styles.icon} />
                 <span>{s.name}</span>
+                <span className="sr-only"> {t.newTab}</span>
               </a>
             </li>
           ))}

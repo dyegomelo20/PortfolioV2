@@ -51,6 +51,7 @@ export default function ProjetoView({ project }) {
                   className={styles.primary}
                 >
                   {t.projectPage.accessSite}
+                  <span className="sr-only"> {t.newTab}</span>
                 </a>
               )}
               {project.github && (
@@ -62,6 +63,7 @@ export default function ProjetoView({ project }) {
                 >
                   <Icones type="github" className={styles.btnIcon} />
                   {t.projectPage.viewCode}
+                  <span className="sr-only"> {t.newTab}</span>
                 </a>
               )}
             </div>
@@ -90,6 +92,7 @@ export default function ProjetoView({ project }) {
                 {t.projectPage.previewNoteA}
                 <a href={project.deploy} target="_blank" rel="noopener noreferrer">
                   {t.projectPage.previewNoteLink}
+                  <span className="sr-only"> {t.newTab}</span>
                 </a>
                 .
               </p>
@@ -100,6 +103,7 @@ export default function ProjetoView({ project }) {
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer">
                   {t.projectPage.viewOnGithub}
+                  <span className="sr-only"> {t.newTab}</span>
                 </a>
               )}
             </section>

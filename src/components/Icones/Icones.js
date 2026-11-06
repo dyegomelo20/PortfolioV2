@@ -91,7 +91,9 @@ const Icones = ({ type, className, ...props }) => {
   if (!type) return null;
   const Icon = icons[String(type).toLowerCase()];
   if (!Icon) return null;
-  return <Icon className={className} {...props} />;
+  // Os ícones sempre aparecem ao lado do nome escrito: escondidos do leitor de
+  // tela para ele não ler "GitHub GitHub". Quem precisar pode sobrescrever.
+  return <Icon className={className} aria-hidden="true" {...props} />;
 };
 
 export default Icones;
