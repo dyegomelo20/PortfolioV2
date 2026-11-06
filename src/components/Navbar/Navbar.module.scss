@@ -10,6 +10,24 @@
   border-bottom: 1px solid $color-border;
 }
 
+// Fica acima da tela até receber foco pelo teclado.
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: $color-surface;
+  border: 1px solid $color-primary-light;
+  font-weight: 600;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
 .nav {
   @include container;
   display: flex;
@@ -132,12 +150,19 @@
   display: inline-flex;
   border: 1px solid $color-border;
   border-radius: 999px;
-  overflow: hidden;
+  // Sem overflow: hidden, que cortava o contorno de foco dos botões;
+  // o arredondamento vai nos próprios botões.
 
   button {
-    padding: 0.35rem 0.75rem;
+    min-height: 36px;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
     background: transparent;
     border: 0;
+
+    @media (max-width: $bp-md) {
+      min-height: 44px;
+    }
     color: $color-text-muted;
     font-family: $font-mono;
     font-size: 0.78rem;

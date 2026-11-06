@@ -8,7 +8,7 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import Icones from "@/components/Icones/Icones";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
-import { validateContact } from "@/lib/contato";
+import { MAX_MESSAGE, MAX_NAME, validateContact } from "@/lib/contato";
 import styles from "./contato.module.scss";
 
 // Só para exibição: tira protocolo, "www." e a query de rastreio que alguns
@@ -122,7 +122,7 @@ export default function ContatoView() {
   return (
     <>
       <Navbar />
-      <main className={styles.page}>
+      <main id="conteudo" tabIndex={-1} className={styles.page}>
         <div className={styles.inner}>
           <Link href="/" className={styles.back}>
             {c.back}
@@ -193,12 +193,26 @@ export default function ContatoView() {
               <p className={styles.formNote}>{c.formNote}</p>
 
               <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                <p className={styles.requiredHint}>
+                  <span className={styles.req} aria-hidden="true">
+                    *
+                  </span>{" "}
+                  {c.requiredHint}
+                </p>
+
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label htmlFor="nome">{c.nameLabel}</label>
+                    <label htmlFor="nome">
+                      {c.nameLabel}
+                      <span className={styles.req} aria-hidden="true">
+                        *
+                      </span>
+                    </label>
                     <input
                       id="nome"
                       name="nome"
+                      required
+                      maxLength={MAX_NAME}
                       autoComplete="name"
                       placeholder={c.namePlaceholder}
                       value={values.name}
@@ -214,10 +228,16 @@ export default function ContatoView() {
                   </div>
 
                   <div className={styles.field}>
-                    <label htmlFor="email">{c.emailLabel}</label>
+                    <label htmlFor="email">
+                      {c.emailLabel}
+                      <span className={styles.req} aria-hidden="true">
+                        *
+                      </span>
+                    </label>
                     <input
                       id="email"
                       name="email"
+                      required
                       type="email"
                       autoComplete="email"
                       placeholder={c.emailPlaceholder}
@@ -251,18 +271,30 @@ export default function ContatoView() {
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="mensagem">{c.messageLabel}</label>
+                  <label htmlFor="mensagem">
+                    {c.messageLabel}
+                    <span className={styles.req} aria-hidden="true">
+                      *
+                    </span>
+                  </label>
                   <textarea
                     id="mensagem"
                     name="mensagem"
+                    required
+                    maxLength={MAX_MESSAGE}
                     placeholder={c.messagePlaceholder}
                     value={values.message}
                     onChange={update("message")}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
-                      errors.message ? "erro-mensagem" : undefined
+                      errors.message
+                        ? "erro-mensagem contador-mensagem"
+                        : "contador-mensagem"
                     }
                   />
+                  <span className={styles.counter} id="contador-mensagem">
+                    {values.message.length}/{MAX_MESSAGE}
+                  </span>
                   {errors.message && (
                     <span className={styles.error} id="erro-mensagem">
                       {errors.message}
@@ -334,6 +366,12 @@ export default function ContatoView() {
                   </div>
                 )}
               </form>
+
+              {/* Trocar só o texto do botão não é anunciado com confiança:
+                  esta região repete o aviso de "copiado" para leitores de tela. */}
+              <span className="sr-only" aria-live="polite">
+                {feedback.email || feedback.message || ""}
+              </span>
             </section>
           </div>
         </div>

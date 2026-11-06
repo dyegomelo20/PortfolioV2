@@ -53,6 +53,10 @@ export default function Navbar() {
 
   return (
     <header className={styles.header}>
+      {/* Primeiro item do Tab: pula a navegação direto para o conteúdo. */}
+      <a href="#conteudo" className={styles.skip}>
+        {t.skipLink}
+      </a>
       <nav className={styles.nav} aria-label={t.navLabel}>
         <Anchor
           href={hrefFor("#inicio")}

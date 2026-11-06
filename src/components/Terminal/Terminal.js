@@ -32,22 +32,16 @@ export default function Terminal() {
 
     return [
       { kind: "cmd", prefix: "$ ", value: t.terminal.command },
-      { kind: "out", prefix: leader(labels.name), value: profile.name },
-      { kind: "out", prefix: leader(labels.role), value: profile.role[lang] },
-      { kind: "out", prefix: leader(labels.stack), value: profile.stack },
-      {
-        kind: "out",
-        prefix: leader(labels.location),
-        value: profile.location[lang],
-      },
-      {
-        kind: "out",
-        prefix: leader(labels.status),
-        value: t.terminal.status,
-      },
+      { kind: "out", label: labels.name, value: profile.name },
+      { kind: "out", label: labels.role, value: profile.role[lang] },
+      { kind: "out", label: labels.stack, value: profile.stack },
+      { kind: "out", label: labels.location, value: profile.location[lang] },
+      { kind: "out", label: labels.status, value: t.terminal.status },
       { kind: "cmd", prefix: "$ ", value: t.terminal.testCommand },
       { kind: "ok", prefix: "  ✓ ", value: t.terminal.testResult },
-    ];
+    ].map((line) =>
+      line.label ? { ...line, prefix: leader(line.label) } : line
+    );
   }, [lang, t]);
 
   // Zera o texto já digitado quando o idioma muda, senão as linhas antigas
@@ -99,43 +93,57 @@ export default function Terminal() {
   }, [lines, instant]);
 
   const finished = instant || typed.line >= lines.length;
-  const visible = finished ? lines.length : typed.line + 1;
+
+  // Resumo completo para leitores de tela, que não acompanham a digitação.
+  const summary = `${t.terminal.ariaLabel}. ${lines
+    .filter((line) => line.kind === "out")
+    .map((line) => `${line.label}: ${line.value}`)
+    .join("; ")}.`;
 
   return (
-    <div className={styles.terminal} aria-label={t.terminal.ariaLabel}>
+    <div className={styles.terminal}>
+      <p className="sr-only">{summary}</p>
+
       <div className={styles.bar} aria-hidden="true">
         <i />
         <i />
         <i />
       </div>
 
-      {/* Em telas estreitas a linha quebra; o CSS usa esta coluna para
-          alinhar a continuação sob o valor, e não na margem. */}
+      {/* Todas as linhas são renderizadas desde o início, com o que falta
+          digitar invisível: a altura final fica reservada e o hero não pula.
+          Em telas estreitas a linha quebra; o CSS usa a coluna do valor para
+          alinhar a continuação sob ele, e não na margem. */}
       <pre
         className={styles.screen}
         style={{ "--value-column": `${VALUE_COLUMN}ch` }}
+        aria-hidden="true"
       >
-        {lines.slice(0, visible).map((line, index) => {
-          const typing = !finished && index === typed.line;
-          const value = typing ? line.value.slice(0, typed.chars) : line.value;
+        {lines.map((line, index) => {
+          const done = finished || index < typed.line;
+          const typing = !done && index === typed.line;
+          const shown = done ? line.value.length : typing ? typed.chars : 0;
 
           return (
-            <span key={`${lang}-${index}`} className={styles.line}>
+            <span
+              key={`${lang}-${index}`}
+              className={styles.line}
+              data-pending={!done && !typing}
+            >
               <span className={styles[line.kind === "out" ? "muted" : line.kind]}>
                 {line.prefix}
               </span>
-              <span className={styles.value}>{value}</span>
+              <span className={styles.value}>{line.value.slice(0, shown)}</span>
               {typing && <b className={styles.caret} />}
+              <span className={styles.pending}>{line.value.slice(shown)}</span>
             </span>
           );
         })}
 
-        {finished && (
-          <span className={styles.line}>
-            <span className={styles.cmd}>$ </span>
-            <b className={styles.caret} />
-          </span>
-        )}
+        <span className={styles.line} data-pending={!finished}>
+          <span className={styles.cmd}>$ </span>
+          <b className={styles.caret} />
+        </span>
       </pre>
     </div>
   );

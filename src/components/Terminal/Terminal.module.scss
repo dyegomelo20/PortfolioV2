@@ -50,6 +50,16 @@
   text-indent: calc(-1 * var(--value-column));
 }
 
+// Linha ainda não alcançada pela digitação: ocupa espaço, mas não aparece.
+.line[data-pending="true"] {
+  visibility: hidden;
+}
+
+// Resto da linha que está sendo digitada, no mesmo papel.
+.pending {
+  visibility: hidden;
+}
+
 .cmd {
   color: $color-primary-light;
 }

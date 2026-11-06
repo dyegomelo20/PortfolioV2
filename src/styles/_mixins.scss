@@ -26,6 +26,30 @@
   background: linear-gradient(135deg, $color-primary-dark, $color-primary);
 }
 
+// Cores dos badges de status, conforme o data-variant de lib/status.js.
+@mixin status-variants {
+  &[data-variant="done"] {
+    color: $color-accent;
+    border-color: rgba($color-accent, 0.4);
+    background: rgba($color-accent, 0.1);
+  }
+  &[data-variant="live"] {
+    color: $color-success;
+    border-color: rgba($color-success, 0.4);
+    background: rgba($color-success, 0.1);
+  }
+  &[data-variant="wip"] {
+    color: $color-warning;
+    border-color: rgba($color-warning, 0.4);
+    background: rgba($color-warning, 0.1);
+  }
+  &[data-variant="default"] {
+    color: $color-text-muted;
+    border-color: $color-border;
+    background: transparent;
+  }
+}
+
 @mixin focus-ring {
   outline: 2px solid $color-primary-light;
   outline-offset: 2px;

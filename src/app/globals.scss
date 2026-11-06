@@ -2,6 +2,8 @@
 
 // A paleta também vira custom property para ser lida por JS (canvas dos projetos).
 :root {
+  // Controles nativos (lista do select, barras de rolagem, autofill) no tema escuro.
+  color-scheme: dark;
   --color-bg: #{$color-bg};
   --color-surface: #{$color-surface};
   --color-primary: #{$color-primary};
@@ -19,8 +21,26 @@
   margin: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+// Todas as listas do site são de layout (list-style: none): sem isso, o recuo
+// padrão de 40px do navegador desalinhava selos, tags e ícones sociais.
+ul,
+ol {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+// Com movimento reduzido, hovers e menus mudam de estado sem animar.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 // Sem isso o header fixo (64px) cobre o topo da seção ao clicar na navbar.
@@ -60,4 +80,22 @@ button {
 :focus-visible {
   outline: 2px solid $color-primary-light;
   outline-offset: 2px;
+}
+
+// Texto só para leitores de tela.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// O "main" é focável pelo link de pular; o contorno ali só atrapalharia.
+#conteudo:focus {
+  outline: none;
 }

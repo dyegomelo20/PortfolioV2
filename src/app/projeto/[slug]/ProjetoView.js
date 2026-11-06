@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { statusVariant } from "@/lib/status";
 import Icones from "@/components/Icones/Icones";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -15,7 +16,7 @@ export default function ProjetoView({ project }) {
   return (
     <>
       <Navbar />
-      <main className={styles.page}>
+      <main id="conteudo" tabIndex={-1} className={styles.page}>
         <div className={styles.inner}>
           <Link href="/#projetos" className={styles.back}>
             {t.projectPage.back}
@@ -24,7 +25,9 @@ export default function ProjetoView({ project }) {
           <header className={styles.header}>
             <ul className={styles.statuses}>
               {project.status.map((s) => (
-                <li key={s}>{t.statuses[s]}</li>
+                <li key={s} data-variant={statusVariant(s)}>
+                  {t.statuses[s]}
+                </li>
               ))}
             </ul>
             <h1 className={styles.title}>{project.title[lang]}</h1>

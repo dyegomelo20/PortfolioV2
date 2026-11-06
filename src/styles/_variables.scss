@@ -3,6 +3,8 @@ $color-bg: #0a0a0f;
 $color-bg-alt: #12121a;
 $color-surface: #1a1a24;
 $color-border: #2a2a38;
+// Contorno de campos de formulário: precisa de 3:1 sobre o fundo.
+$color-border-strong: #62627a;
 $color-text: #e7e7ee;
 $color-text-muted: #9a9aae;
 $color-primary: #6c5ce7;
@@ -11,6 +13,8 @@ $color-primary-light: #8c7dff;
 // não chega a 4.5:1.
 $color-primary-dark: #5b4bd6;
 $color-danger: #ff8fa3;
+$color-success: #4ade80;
+$color-warning: #fbbf24;
 $color-accent: #00d4b4;
 
 // Tipografia

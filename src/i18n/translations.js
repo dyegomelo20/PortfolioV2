@@ -111,6 +111,7 @@ export const translations = {
         partnership: "Parceria",
         other: "Outro",
       },
+      requiredHint: "Campos obrigatórios",
       messageLabel: "Mensagem",
       messagePlaceholder: "Conte um pouco sobre a ideia, prazo e orçamento…",
       submit: "Enviar mensagem",
@@ -137,6 +138,7 @@ export const translations = {
     langToggle: "Mudar idioma",
     navLabel: "Navegação principal",
     menuLabel: "Menu de navegação",
+    skipLink: "Pular para o conteúdo",
   },
   en: {
     nav: {
@@ -248,6 +250,7 @@ export const translations = {
         partnership: "Partnership",
         other: "Other",
       },
+      requiredHint: "Required fields",
       messageLabel: "Message",
       messagePlaceholder: "Tell me a bit about the idea, timeline and budget…",
       submit: "Send message",
@@ -274,5 +277,6 @@ export const translations = {
     langToggle: "Change language",
     navLabel: "Main navigation",
     menuLabel: "Navigation menu",
+    skipLink: "Skip to content",
   },
 };

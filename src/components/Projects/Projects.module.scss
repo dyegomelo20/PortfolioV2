@@ -43,12 +43,14 @@
   // A inclinação vem do JS (transform inline); aqui só suavizamos a volta.
   transition: transform 0.15s ease-out, border-color 0.2s ease;
 
-  &:hover {
-    border-color: $color-primary-light;
+  &[data-featured="true"] {
+    border-color: rgba($color-primary, 0.5);
   }
 
-  &[data-featured="true"] {
-    border-color: rgba(108, 92, 231, 0.5);
+  // Depois do featured: com a mesma especificidade, a ordem decide, e o
+  // hover precisa valer também nos cards em destaque.
+  &:hover {
+    border-color: $color-primary-light;
   }
 }
 
@@ -100,26 +102,7 @@
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
     border: 1px solid;
-
-    &[data-variant="done"] {
-      color: $color-accent;
-      border-color: rgba(0, 212, 180, 0.4);
-      background: rgba(0, 212, 180, 0.1);
-    }
-    &[data-variant="live"] {
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.4);
-      background: rgba(74, 222, 128, 0.1);
-    }
-    &[data-variant="wip"] {
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.4);
-      background: rgba(251, 191, 36, 0.1);
-    }
-    &[data-variant="default"] {
-      color: $color-text-muted;
-      border-color: $color-border;
-    }
+    @include status-variants;
   }
 }
 
@@ -177,10 +160,12 @@
   display: flex;
   gap: 1.25rem;
   margin-top: auto;
-  padding-top: 0.85rem;
+  padding-top: 0.35rem;
   border-top: 1px solid $color-border;
 
   a {
+    // Área de toque maior sem mudar o visual (o padding-top acima compensa).
+    padding-block: 0.5rem;
     font-size: 0.88rem;
     font-family: $font-mono;
     color: $color-text-muted;

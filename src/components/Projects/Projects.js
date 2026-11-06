@@ -6,20 +6,9 @@ import { projects } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import Icones from "@/components/Icones/Icones";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { statusVariant } from "@/lib/status";
 import ProjectCover from "./ProjectCover";
 import styles from "./Projects.module.scss";
-
-// Mapeia cada chave de status para uma variante de cor do badge.
-function statusVariant(status) {
-  const map = {
-    done: "done",
-    live: "live",
-    refactor: "wip",
-    wip: "wip",
-    plan: "default",
-  };
-  return map[status] || "default";
-}
 
 // Inclinação máxima do cartão sob o cursor, em graus.
 const TILT = 6;
