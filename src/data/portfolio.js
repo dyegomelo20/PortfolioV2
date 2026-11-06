@@ -11,8 +11,11 @@ export const profile = {
     pt: "Desenvolvedor full-stack focado em sistemas institucionais robustos — Laravel e PostgreSQL no back-end, React e Next.js no front-end.",
     en: "Full-stack developer focused on robust institutional systems — Laravel and PostgreSQL on the back-end, React and Next.js on the front-end.",
   },
-  // Linha "Stack" do terminal animado no Hero.
+  // Linha "Stack" do terminal animado na seção Sobre.
   stack: "Laravel · PostgreSQL · React",
+  // Foto do Hero: coloque o arquivo em /public (ex.: /public/foto.jpg) e use
+  // "/foto.jpg". Enquanto estiver vazio, o Hero mostra as iniciais.
+  photo: "",
   email: "dyegomelo16@gmail.com",
   location: { pt: "Brasil", en: "Brazil" },
   resumeUrl: "/curriculo.pdf",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -15,6 +15,9 @@ const PAUSE_OUT = 90;
 // Largura do "dot leader" (Nome ..............) para alinhar os valores.
 const LEADER_WIDTH = 22;
 
+// Fração do terminal que precisa estar visível para o comando "rodar".
+const VISIBLE_TO_START = 0.4;
+
 // Coluna onde o valor começa: 2 de recuo + o leader + 1 espaço.
 const VALUE_COLUMN = LEADER_WIDTH + 3;
 
@@ -26,6 +29,27 @@ export default function Terminal() {
   const { lang, t } = useLanguage();
   const [typed, setTyped] = useState({ line: 0, chars: 0 });
   const instant = useReducedMotion();
+  const rootRef = useRef(null);
+  // O terminal fica abaixo da dobra: até o visitante chegar nele, espera com
+  // o cursor piscando no prompt, e só então "executa" o comando.
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || started) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setStarted(true);
+        observer.disconnect();
+      },
+      { threshold: VISIBLE_TO_START }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [started]);
 
   const lines = useMemo(() => {
     const { labels } = t.terminal;
@@ -55,9 +79,10 @@ export default function Terminal() {
     setTyped({ line: 0, chars: 0 });
   }
 
-  // Digita caractere a caractere; recomeça quando "lines" muda.
+  // Digita caractere a caractere depois de entrar na tela; recomeça quando
+  // "lines" muda (troca de idioma).
   useEffect(() => {
-    if (instant) return;
+    if (instant || !started) return;
 
     let line = 0;
     let chars = 0;
@@ -90,7 +115,7 @@ export default function Terminal() {
 
     timer = setTimeout(tick, 400);
     return () => clearTimeout(timer);
-  }, [lines, instant]);
+  }, [lines, instant, started]);
 
   const finished = instant || typed.line >= lines.length;
 
@@ -101,7 +126,7 @@ export default function Terminal() {
     .join("; ")}.`;
 
   return (
-    <div className={styles.terminal}>
+    <div className={styles.terminal} ref={rootRef}>
       <p className="sr-only">{summary}</p>
 
       <div className={styles.bar} aria-hidden="true">

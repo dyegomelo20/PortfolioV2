@@ -6,6 +6,8 @@
   min-height: calc(100vh - 64px);
   // svh: no celular não salta quando a barra do navegador aparece ou some.
   min-height: calc(100svh - 64px);
+  // No celular o conteúdo passa da altura da tela e encostaria no header.
+  padding-block: 2.5rem;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -40,21 +42,55 @@
   align-items: center;
   text-align: center;
 
-  // A partir do desktop o terminal ocupa a coluna da direita.
+  // A partir do desktop a foto ocupa a coluna da direita.
   @media (min-width: $bp-lg) {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 3.5rem;
     text-align: left;
   }
 }
 
-.terminalSlot {
-  width: 100%;
-  max-width: 620px;
-  margin-inline: auto;
+// No mobile a foto vem antes do texto; no desktop, à direita.
+.photoSlot {
+  order: -1;
+  display: grid;
+  place-items: center;
 
   @media (min-width: $bp-lg) {
-    margin-inline: 0;
+    order: 0;
+  }
+}
+
+.photo {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  // Anel em degradê: borda transparente + dois fundos (foto/cor e degradê).
+  border: 4px solid transparent;
+  background:
+    linear-gradient($color-surface, $color-surface) padding-box,
+    linear-gradient(135deg, $color-primary-light, $color-accent) border-box;
+  box-shadow: 0 30px 80px -30px rgba($color-primary, 0.8);
+
+  @media (min-width: $bp-lg) {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+.initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  font-weight: 800;
+  @include gradient-text;
+
+  @media (min-width: $bp-lg) {
+    font-size: 6rem;
   }
 }
 

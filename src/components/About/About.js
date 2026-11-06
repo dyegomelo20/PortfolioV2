@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/context/LanguageContext";
-import CodeCard from "@/components/CodeCard/CodeCard";
+import Terminal from "@/components/Terminal/Terminal";
 import styles from "./About.module.scss";
 
 export default function About() {
@@ -22,7 +22,7 @@ export default function About() {
             <p>{t.about.p3}</p>
           </div>
 
-          <CodeCard />
+          <Terminal />
         </div>
       </div>
     </section>

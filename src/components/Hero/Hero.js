@@ -3,9 +3,12 @@
 import { profile, socials } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import Image from "next/image";
 import Icones from "@/components/Icones/Icones";
-import Terminal from "@/components/Terminal/Terminal";
 import styles from "./Hero.module.scss";
+
+// Tamanho de origem da foto (quadrada); o CSS define o tamanho exibido.
+const PHOTO_SIZE = 480;
 
 export default function Hero() {
   const { lang, t } = useLanguage();
@@ -47,8 +50,31 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className={styles.terminalSlot}>
-          <Terminal />
+        <div className={styles.photoSlot}>
+          {profile.photo ? (
+            <Image
+              src={profile.photo}
+              alt={profile.name}
+              width={PHOTO_SIZE}
+              height={PHOTO_SIZE}
+              // Imagem principal do topo: carrega já, sem esperar o lazy load.
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 360px, 220px"
+              className={styles.photo}
+            />
+          ) : (
+            // Sem foto ainda: as iniciais seguram o espaço e o visual.
+            <div className={styles.photo} aria-hidden="true">
+              <span className={styles.initials}>
+                {profile.name
+                  .split(" ")
+                  .map((part) => part[0])
+                  .slice(0, 2)
+                  .join("")}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -130,11 +130,6 @@ export const translations = {
       openMail: "Abrir no app de e-mail",
       mailSubjectPrefix: "[Portfólio]",
     },
-    codeCard: {
-      cleanCode: "código limpo",
-      bestPractices: "boas práticas",
-      always: "sempre",
-    },
     langToggle: "Mudar idioma",
     navLabel: "Navegação principal",
     menuLabel: "Menu de navegação",
@@ -269,11 +264,6 @@ export const translations = {
       copyMessage: "Copy message",
       openMail: "Open in email app",
       mailSubjectPrefix: "[Portfolio]",
-    },
-    codeCard: {
-      cleanCode: "clean code",
-      bestPractices: "best practices",
-      always: "always",
     },
     langToggle: "Change language",
     navLabel: "Main navigation",
