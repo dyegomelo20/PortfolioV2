@@ -6,7 +6,7 @@
   width: 100%;
   overflow: hidden;
   text-align: left;
-  box-shadow: 0 30px 80px -40px rgba($color-primary, 0.7);
+  box-shadow: 0 30px 80px -40px translucent($color-primary,0.7);
 }
 
 .bar {

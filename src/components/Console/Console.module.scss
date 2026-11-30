@@ -1,0 +1,193 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// Botão na navbar, do mesmo tamanho do seletor de idioma.
+.trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  background: transparent;
+  color: $color-text-muted;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: $color-primary-light;
+    border-color: $color-primary-light;
+  }
+
+  @media (max-width: $bp-md) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.dialog {
+  width: min(720px, calc(100% - 2rem));
+  max-width: none;
+  height: min(480px, calc(100dvh - 4rem));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  // A janela já rola por dentro; sem isso o tremor do "rm" criava uma
+  // segunda barra de rolagem no próprio <dialog>.
+  overflow: visible;
+  background: transparent;
+  color: $color-text;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  &[data-glitch="true"] .window {
+    animation: glitch 0.35s steps(2) infinite;
+    border-color: $color-danger;
+  }
+}
+
+.window {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -30px translucent($color-primary, 0.8);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  border-bottom: 1px solid $color-border;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $color-text-muted;
+}
+
+.dots {
+  display: flex;
+  gap: 0.4rem;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $color-border;
+
+    &:first-child {
+      background: $color-primary-light;
+    }
+  }
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+}
+
+.close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $color-text-muted;
+  font-size: 1.3rem;
+  line-height: 1;
+
+  &:hover {
+    color: $color-text;
+    background: $color-border;
+  }
+}
+
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  font-family: $font-mono;
+  font-size: clamp(0.75rem, 2.9vw, 0.85rem);
+  line-height: 1.7;
+  cursor: text;
+}
+
+.line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// Vale para a linha inteira e para as partes dela (neofetch, help, ls...).
+$kinds: (
+  "muted": $color-text-muted,
+  "accent": $color-accent,
+  "ok": $color-success,
+  "warn": $color-warning,
+  "err": $color-danger,
+);
+
+@each $kind, $color in $kinds {
+  .line[data-kind="#{$kind}"],
+  .line [data-kind="#{$kind}"] {
+    color: $color;
+  }
+}
+
+.link {
+  color: $color-primary-light;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.prompt {
+  color: $color-primary-light;
+  white-space: pre;
+}
+
+.inputLine {
+  display: flex;
+  align-items: baseline;
+
+  // Durante as animações (rm, hacker) o prompt some até terminar.
+  &[data-busy="true"] {
+    visibility: hidden;
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: $color-text;
+  font: inherit;
+  caret-color: $color-primary-light;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3px, 2px);
+  }
+  100% {
+    transform: translate(3px, -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[data-glitch="true"] .window {
+    animation: none;
+  }
+}

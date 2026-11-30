@@ -5,7 +5,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 10, 15, 0.7);
+  background: translucent($color-bg, 0.7);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid $color-border;
 }

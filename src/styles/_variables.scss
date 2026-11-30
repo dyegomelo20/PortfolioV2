@@ -1,22 +1,55 @@
-// Paleta de cores
-$color-bg: #0a0a0f;
-$color-bg-alt: #12121a;
-$color-surface: #1a1a24;
-$color-border: #2a2a38;
-// Contorno de campos de formulário: precisa de 3:1 sobre o fundo.
-$color-border-strong: #62627a;
-$color-text: #e7e7ee;
-$color-text-muted: #9a9aae;
-$color-primary: #6c5ce7;
-$color-primary-light: #8c7dff;
-// Início dos degradês com texto branco: sobre o $color-primary-light o branco
-// não chega a 4.5:1.
-$color-primary-dark: #5b4bd6;
+// Paleta padrão (roxo). Os valores reais vivem em custom properties no :root
+// (globals.scss), para que o tema hacker possa trocá-los em tempo de execução.
+$palette: (
+  "bg": #0a0a0f,
+  "bg-alt": #12121a,
+  "surface": #1a1a24,
+  "border": #2a2a38,
+  // Contorno de campos de formulário: precisa de 3:1 sobre o fundo.
+  "border-strong": #62627a,
+  "text": #e7e7ee,
+  "text-muted": #9a9aae,
+  "primary": #6c5ce7,
+  "primary-light": #8c7dff,
+  // Início dos degradês com texto branco: sobre o primary-light o branco não
+  // chega a 4.5:1.
+  "primary-dark": #5b4bd6,
+  "accent": #00d4b4,
+);
+
+// Tema hacker (comando "hacker" do terminal): verde sobre preto. Mantém os
+// mesmos contrastes da paleta padrão (texto branco sobre o degradê >= 4.5:1).
+$palette-hacker: (
+  "bg": #030805,
+  "bg-alt": #06100a,
+  "surface": #0a1a10,
+  "border": #163a22,
+  "border-strong": #3f8a56,
+  "text": #d6ffdf,
+  "text-muted": #86c395,
+  "primary": #13703a,
+  "primary-light": #39ff7a,
+  "primary-dark": #0c5e2e,
+  "accent": #7dffb0,
+);
+
+$color-bg: var(--color-bg);
+$color-bg-alt: var(--color-bg-alt);
+$color-surface: var(--color-surface);
+$color-border: var(--color-border);
+$color-border-strong: var(--color-border-strong);
+$color-text: var(--color-text);
+$color-text-muted: var(--color-text-muted);
+$color-primary: var(--color-primary);
+$color-primary-light: var(--color-primary-light);
+$color-primary-dark: var(--color-primary-dark);
+$color-accent: var(--color-accent);
+
+// Cores de estado: iguais nos dois temas.
 $color-danger: #ff8fa3;
 $color-success: #4ade80;
 $color-warning: #fbbf24;
 $color-white: #fff;
-$color-accent: #00d4b4;
 
 // Tipografia
 $font-sans: var(--font-geist-sans), system-ui, sans-serif;
@@ -30,3 +63,9 @@ $radius: 14px;
 $bp-sm: 640px;
 $bp-md: 768px;
 $bp-lg: 1024px;
+
+// Cor com transparência que funciona com custom properties (o rgba() do Sass
+// só aceita cores fixas). Ex.: translucent($color-primary, 0.3).
+@function translucent($color, $alpha) {
+  @return color-mix(in srgb, #{$color} #{$alpha * 100%}, transparent);
+}

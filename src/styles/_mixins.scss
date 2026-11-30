@@ -63,8 +63,8 @@
 @mixin status-variants {
   &[data-variant="done"] {
     color: $color-accent;
-    border-color: rgba($color-accent, 0.4);
-    background: rgba($color-accent, 0.1);
+    border-color: translucent($color-accent,0.4);
+    background: translucent($color-accent,0.1);
   }
   &[data-variant="live"] {
     color: $color-success;

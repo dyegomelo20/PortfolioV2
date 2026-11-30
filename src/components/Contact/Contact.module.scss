@@ -57,7 +57,7 @@
   @include gradient-primary;
   border: 1px solid transparent;
   color: $color-white;
-  box-shadow: 0 10px 30px -10px rgba($color-primary, 0.6);
+  box-shadow: 0 10px 30px -10px translucent($color-primary,0.6);
 }
 
 .mail {
@@ -65,7 +65,7 @@
   color: $color-text;
 
   &:hover {
-    background: rgba($color-primary, 0.15);
+    background: translucent($color-primary,0.15);
   }
 }
 

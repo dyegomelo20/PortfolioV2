@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { navLinks, profile } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import Console from "@/components/Console/Console";
 import styles from "./Navbar.module.scss";
 
 // Fora do componente: a referência precisa ser estável entre renders.
@@ -87,6 +88,8 @@ export default function Navbar() {
         </ul>
 
         <div className={styles.actions}>
+          <Console />
+
           <div
             className={styles.langToggle}
             role="group"

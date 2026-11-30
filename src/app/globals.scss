@@ -1,14 +1,26 @@
 @use "../styles/variables" as *;
 
-// A paleta também vira custom property para ser lida por JS (canvas dos projetos).
+// A paleta vive em custom properties: os estilos usam var(--color-*), o
+// canvas dos projetos as lê por JS e o tema hacker troca os valores.
 :root {
   // Controles nativos (lista do select, barras de rolagem, autofill) no tema escuro.
   color-scheme: dark;
-  --color-bg: #{$color-bg};
-  --color-surface: #{$color-surface};
-  --color-primary: #{$color-primary};
-  --color-primary-light: #{$color-primary-light};
-  --color-accent: #{$color-accent};
+
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+}
+
+// Tema hacker: ligado pelo comando "hacker" do terminal (data-theme no <html>,
+// gravado antes da primeira pintura pelo script do layout).
+:root[data-theme="hacker"] {
+  @each $name, $value in $palette-hacker {
+    --color-#{$name}: #{$value};
+  }
+
+  body {
+    font-family: $font-mono;
+  }
 }
 
 *,

@@ -4,6 +4,7 @@ import { profile } from "@/data/portfolio";
 import { LanguageProvider } from "@/context/LanguageContext";
 import BootScreen from "@/components/BootScreen/BootScreen";
 import { BOOT_INLINE_SCRIPT } from "@/lib/boot";
+import { THEME_INLINE_SCRIPT } from "@/lib/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,15 +23,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    // suppressHydrationWarning: o script abaixo pode gravar data-boot no
-    // <html> antes da hidratação.
+    // suppressHydrationWarning: o script abaixo pode gravar data-boot e
+    // data-theme no <html> antes da hidratação.
     <html
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOT_INLINE_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `${THEME_INLINE_SCRIPT};${BOOT_INLINE_SCRIPT}`,
+          }}
+        />
       </head>
       <body>
         <LanguageProvider>

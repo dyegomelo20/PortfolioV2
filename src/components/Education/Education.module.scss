@@ -80,7 +80,7 @@
   border-radius: 50%;
   background: $color-bg-alt;
   border: 2px solid $color-primary-light;
-  box-shadow: 0 0 0 4px rgba($color-primary, 0.15);
+  box-shadow: 0 0 0 4px translucent($color-primary,0.15);
 }
 
 .content {
@@ -118,8 +118,8 @@
 
   &[data-variant="done"] {
     color: $color-accent;
-    border-color: rgba($color-accent, 0.4);
-    background: rgba($color-accent, 0.1);
+    border-color: translucent($color-accent,0.4);
+    background: translucent($color-accent,0.1);
   }
   &[data-variant="wip"] {
     color: $color-warning;
