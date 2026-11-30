@@ -28,6 +28,20 @@ export const translations = {
       testResult: "Tests: all passed",
       ariaLabel: "Terminal animado com um resumo do perfil",
     },
+    boot: {
+      command: "./iniciar-portfolio.sh",
+      steps: [
+        "Carregando kernel Next.js 16 + React 19",
+        "Montando /home/dyego/portfolio",
+        "Conectando ao PostgreSQL",
+        "Compilando estilos (Sass)",
+        "Carregando projetos e skills",
+        "Rodando testes (Pest): all passed",
+        "Iniciando interface",
+      ],
+      welcome: "Bem-vindo(a)!",
+      skip: "Clique ou pressione qualquer tecla para pular",
+    },
     about: {
       heading: "Sobre mim",
       p1: "Desenvolvedor full-stack com foco em sistemas institucionais robustos. No back-end, trabalho com Laravel e PostgreSQL — construindo APIs REST, sistemas multi-tenant e arquiteturas com RBAC e UUID, apoiadas por testes que pegam bugs reais (Pest).",
@@ -163,6 +177,20 @@ export const translations = {
       testCommand: "./vendor/bin/pest",
       testResult: "Tests: all passed",
       ariaLabel: "Animated terminal with a profile summary",
+    },
+    boot: {
+      command: "./start-portfolio.sh",
+      steps: [
+        "Loading kernel Next.js 16 + React 19",
+        "Mounting /home/dyego/portfolio",
+        "Connecting to PostgreSQL",
+        "Compiling styles (Sass)",
+        "Loading projects and skills",
+        "Running tests (Pest): all passed",
+        "Starting interface",
+      ],
+      welcome: "Welcome!",
+      skip: "Click or press any key to skip",
     },
     about: {
       heading: "About me",

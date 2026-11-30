@@ -1,0 +1,88 @@
+@use "../../styles/variables" as *;
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: $color-bg;
+  cursor: pointer;
+  transition: opacity 0.45s ease;
+  // Rede de segurança: se o JavaScript não carregar, a tela some sozinha em
+  // vez de cobrir o site para sempre.
+  animation: boot-failsafe 0s 8s forwards;
+
+  &[data-leaving="true"] {
+    opacity: 0;
+  }
+
+  // Já visto nesta sessão (ou movimento reduzido): o script do <head> marca o
+  // <html> antes da primeira pintura.
+  :global(html[data-boot="done"]) & {
+    display: none;
+  }
+}
+
+@keyframes boot-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.screen {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: clamp(0.75rem, 2.8vw, 0.95rem);
+  line-height: 1.8;
+  color: $color-text;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.line {
+  display: block;
+}
+
+.prompt {
+  color: $color-primary-light;
+}
+
+.status {
+  color: $color-text-muted;
+}
+
+.ok {
+  color: $color-success;
+  font-weight: 600;
+}
+
+.welcome {
+  margin-top: 0.75rem;
+  color: $color-accent;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  vertical-align: -3px;
+  background: $color-primary-light;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hint {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  text-align: center;
+}

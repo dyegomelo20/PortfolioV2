@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.scss";
 import { profile } from "@/data/portfolio";
 import { LanguageProvider } from "@/context/LanguageContext";
+import BootScreen from "@/components/BootScreen/BootScreen";
+import { BOOT_INLINE_SCRIPT } from "@/lib/boot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +22,21 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
+    // suppressHydrationWarning: o script abaixo pode gravar data-boot no
+    // <html> antes da hidratação.
+    <html
+      lang="pt-BR"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_INLINE_SCRIPT }} />
+      </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <BootScreen />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
