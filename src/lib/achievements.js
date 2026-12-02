@@ -27,7 +27,8 @@ const IDS = new Set(ACHIEVEMENTS.map((achievement) => achievement.id));
 const SECTION_IDS = navLinks.map((link) => link.href.replace("#", ""));
 const PROJECT_SLUGS = projects.map((project) => project.slug);
 
-const EMPTY = Object.freeze({ unlocked: {}, sections: [], projects: [] });
+// "hints": charadas liberadas no painel (comando "dicas", achado no dicas.txt).
+const EMPTY = Object.freeze({ unlocked: {}, sections: [], projects: [], hints: false });
 
 const changeListeners = new Set();
 const unlockListeners = new Set();
@@ -46,6 +47,7 @@ function parse(raw) {
       unlocked: data?.unlocked && typeof data.unlocked === "object" ? data.unlocked : {},
       sections: Array.isArray(data?.sections) ? data.sections : [],
       projects: Array.isArray(data?.projects) ? data.projects : [],
+      hints: data?.hints === true,
     };
   } catch {
     return EMPTY;
@@ -145,6 +147,29 @@ export function visitProject(slug) {
   if (track("projects", slug, PROJECT_SLUGS)) unlock("allProjects");
 }
 
+// Libera as charadas no painel. Devolve false se já estavam liberadas.
+export function unlockHints() {
+  const state = readAchievements();
+  if (state.hints) return false;
+  save({ ...state, hints: true });
+  return true;
+}
+
+// Esconde as charadas de novo ("dicas off"). Devolve false se já estavam
+// escondidas.
+export function lockHints() {
+  const state = readAchievements();
+  if (!state.hints) return false;
+  save({ ...state, hints: false });
+  return true;
+}
+
+// Charada que aparece para uma conquista bloqueada: a do terminal sempre (é
+// a porta de entrada), as outras só depois do comando "dicas".
+export function hintVisible(state, id) {
+  return state.hints || id === "terminal";
+}
+
 export function resetAchievements() {
-  save({ unlocked: {}, sections: [], projects: [] });
+  save({ unlocked: {}, sections: [], projects: [], hints: false });
 }

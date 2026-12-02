@@ -18,7 +18,10 @@ import { readTheme, writeTheme } from "@/lib/theme";
 import {
   ACHIEVEMENTS,
   countUnlocked,
+  hintVisible,
+  lockHints,
   readAchievements,
+  unlockHints,
   resetAchievements,
   unlock,
 } from "@/lib/achievements";
@@ -40,9 +43,19 @@ const usage = (ctx, text) => ({ kind: "err", text: fill(ctx.c.usage, { usage: te
 
 const RESUME = "curriculo.pdf";
 const SECRET = ".segredo.txt";
+// Leva ao comando escondido "dicas", que libera as charadas no painel.
+const HINTS_FILE = "dicas.txt";
+const HINTS_OFF = ["off", "desligar", "esconder"];
 const PROJECTS_DIR = "projects";
 
-const FILES = ["about.txt", "skills.txt", "education.txt", "contact.txt", RESUME];
+const FILES = [
+  "about.txt",
+  "skills.txt",
+  "education.txt",
+  "contact.txt",
+  HINTS_FILE,
+  RESUME,
+];
 
 // Seções da home para o "cd" (nome em inglês e em português → id da seção).
 const SECTIONS = {
@@ -214,6 +227,27 @@ function neofetchLines(ctx) {
   });
 }
 
+// O coelho branco, no começo da trilha (coelho / matrix).
+const RABBIT = [
+  "   (\\(\\",
+  "   ( o.o)",
+  "   o_(\")(\")",
+  "",
+];
+
+// Capítulo da trilha do Matrix: a primeira linha em destaque, a última (a
+// pista para o próximo passo) em amarelo. "art" vem antes, na cor do texto.
+function matrixChapter(ctx, lines, art = []) {
+  ctx.print(
+    art,
+    lines.map((text, index) => {
+      if (index === 0) return { kind: "accent", text };
+      if (index === lines.length - 1) return { kind: "warn", text };
+      return text;
+    })
+  );
+}
+
 // --- Comandos ---------------------------------------------------------------
 
 // Grupos e ordem em que aparecem no help.
@@ -221,7 +255,9 @@ export const HELP_GROUPS = {
   me: ["whoami", "skills", "education", "projects", "links", "contact"],
   system: ["neofetch", "uptime", "date", "history", "lang", "clear", "exit"],
   files: ["ls", "cat", "cd", "open", "pwd"],
-  fun: ["achievements", "hacker", "rm", "echo"],
+  // "hacker" fica de fora: chega-se a ele pela trilha do Matrix (coelho → neo
+  // → vermelha), que começa na charada "Siga o coelho branco".
+  fun: ["achievements", "rm", "echo"],
 };
 
 // Nomes alternativos (em português e os clássicos do Linux).
@@ -249,6 +285,15 @@ export const ALIASES = {
   cafe: "coffee",
   conquistas: "achievements",
   trofeus: "achievements",
+  hints: "dicas",
+  // Trilha do Matrix.
+  coelho: "rabbit",
+  matrix: "rabbit",
+  azul: "bluepill",
+  blue: "bluepill",
+  vermelha: "redpill",
+  vermelho: "redpill",
+  red: "redpill",
 };
 
 export const COMMANDS = {
@@ -404,6 +449,7 @@ export const COMMANDS = {
       "education.txt": () => educationLines(ctx),
       "contact.txt": () => contactLines(ctx),
       [SECRET]: () => ctx.c.secret.map((text) => ({ kind: "ok", text })),
+      [HINTS_FILE]: () => ctx.t.achievements.hintsFile,
     };
 
     if (contents[file]) {
@@ -496,7 +542,20 @@ export const COMMANDS = {
     ctx.schedule(() => writeTheme("hacker"), lines.delayOf(2));
   },
 
-  rm(ctx) {
+  rm(ctx, args) {
+    // Só o clássico "rm -rf /" (ou -fr) derruba o servidor de mentira.
+    const isNuke = args.length === 2 && ["-rf", "-fr"].includes(args[0]) && args[1] === "/";
+    const targets = args.filter((arg) => !arg.startsWith("-"));
+
+    if (!targets.length) {
+      ctx.print({ kind: "err", text: ctx.c.rmMissing });
+      return;
+    }
+    if (!isNuke) {
+      ctx.print({ kind: "err", text: fill(ctx.c.rmDenied, { target: targets.join(" ") }) });
+      return;
+    }
+
     ctx.setGlitch(true);
     ctx.printSlowly(
       [
@@ -535,16 +594,39 @@ export const COMMANDS = {
         const done = Boolean(state.unlocked[id]);
         const item = a.items[id];
         const title = done ? item.title : a.secretTitle;
+        // Como no painel: sem o comando "dicas", só a charada do terminal.
+        const text = done ? item.desc : hintVisible(state, id) ? item.hint : "";
 
         return {
           parts: [
             { text: done ? "  [x] " : "  [ ] ", kind: done ? "ok" : "muted" },
             { text: `${title.padEnd(18)} `, kind: done ? undefined : "muted" },
-            { text: done ? item.desc : item.hint, kind: "muted" },
+            { text, kind: "muted" },
           ],
         };
       })
     );
+  },
+
+  // Escondido (fora do help; revelado pelo dicas.txt).
+  // "dicas off" esconde de novo.
+  dicas(ctx, [arg]) {
+    const a = ctx.t.achievements;
+
+    if (HINTS_OFF.includes(arg?.toLowerCase())) {
+      if (lockHints()) ctx.print({ kind: "ok", text: a.hintsLocked });
+      else ctx.print({ kind: "muted", text: a.hintsAlreadyOff });
+      return;
+    }
+
+    if (unlockHints()) {
+      ctx.print(
+        { kind: "warn", text: a.hintsUnlocked },
+        { kind: "muted", text: a.hintsOffTip }
+      );
+    } else {
+      ctx.print({ kind: "muted", text: a.hintsAlready });
+    }
   },
 
   // Escondidos (fora do help; revelados pelo .segredo.txt).
@@ -565,6 +647,31 @@ export const COMMANDS = {
     );
     unlock("coffee");
   },
+
+  // Trilha do Matrix (escondida). Cada capítulo funciona sozinho, sem
+  // guardar o passo: quem conhece o filme pode pular etapas. Só "hacker"
+  // liga o tema; a pílula vermelha apenas dá a última pista.
+  rabbit(ctx) {
+    matrixChapter(ctx, ctx.c.matrix.rabbit, RABBIT);
+  },
+
+  neo(ctx) {
+    matrixChapter(ctx, ctx.c.matrix.neo);
+  },
+
+  // Com o modo hacker ligado, a pílula azul o desliga: volta tudo ao "sonho".
+  bluepill(ctx) {
+    matrixChapter(ctx, ctx.c.matrix.bluePill);
+
+    if (readTheme() === "hacker") {
+      writeTheme("default");
+      ctx.print({ kind: "muted", text: ctx.c.matrix.bluePillOff });
+    }
+  },
+
+  redpill(ctx) {
+    matrixChapter(ctx, ctx.c.matrix.redPill);
+  },
 };
 
 // Nomes que o Tab completa: os do help mais o próprio help.
@@ -578,4 +685,5 @@ export const ARG_COMPLETIONS = {
   open: [...OPEN_TARGETS],
   lang: ["pt", "en"],
   achievements: ["reset"],
+  dicas: ["off"],
 };

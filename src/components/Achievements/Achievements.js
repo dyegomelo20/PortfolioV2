@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAchievements } from "@/hooks/useAchievements";
-import { ACHIEVEMENTS, countUnlocked } from "@/lib/achievements";
+import { ACHIEVEMENTS, countUnlocked, hintVisible } from "@/lib/achievements";
 import TrophyIcon from "./TrophyIcon";
 // A janela usa a mesma moldura do terminal.
 import shell from "@/components/Console/Console.module.scss";
@@ -148,6 +148,11 @@ export default function Achievements() {
                 const unlocked = Boolean(state.unlocked[id]);
                 const item = a.items[id];
                 const title = unlocked ? item.title : a.secretTitle;
+                const text = unlocked
+                  ? item.desc
+                  : hintVisible(state, id)
+                    ? item.hint
+                    : null;
 
                 return (
                   <li key={id} className={styles.item} data-unlocked={unlocked}>
@@ -156,16 +161,14 @@ export default function Achievements() {
                     </span>
                     <span>
                       <span className={styles.itemTitle}>{title}</span>
-                      <span className={styles.itemText}>
-                        {unlocked ? item.desc : item.hint}
-                      </span>
+                      {text && <span className={styles.itemText}>{text}</span>}
                     </span>
                   </li>
                 );
               })}
             </ul>
 
-            {count < total && <p className={styles.tip}>{a.tip}</p>}
+            {count < total && !state.hints && <p className={styles.tip}>{a.tip}</p>}
           </div>
         </div>
       </dialog>
