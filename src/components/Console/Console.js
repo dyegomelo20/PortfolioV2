@@ -9,6 +9,7 @@ import {
   COMMANDS,
   COMPLETIONS,
 } from "./commands";
+import { onUnlock, unlock } from "@/lib/achievements";
 import styles from "./Console.module.scss";
 
 // Intervalo entre as linhas "animadas" (rm e hacker), em ms.
@@ -79,6 +80,12 @@ export default function Console() {
   const timers = useRef([]);
   const history = useRef([]);
   const historyPos = useRef(0);
+  const openRef = useRef(false);
+  // Textos atuais para o listener de conquistas, que é registrado uma vez só.
+  const achievementsText = useRef(t.achievements);
+  useEffect(() => {
+    achievementsText.current = t.achievements;
+  }, [t.achievements]);
 
   const print = (...entries) => {
     const items = entries.flat().map((entry) => ({
@@ -144,13 +151,29 @@ export default function Console() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    openRef.current = open;
+
     if (open && !dialog.open) {
       dialog.showModal();
       inputRef.current?.focus();
+      unlock("terminal");
     } else if (!open && dialog.open) {
       dialog.close();
     }
   }, [open]);
+
+  // Com o terminal aberto, as conquistas são anunciadas nele (o aviso do
+  // canto ficaria atrás da janela).
+  useEffect(
+    () =>
+      onUnlock((id) => {
+        if (!openRef.current) return;
+        const a = achievementsText.current;
+        print({ kind: "warn", text: a.terminalLine.replace("{title}", a.items[id].title) });
+        if (id === "completionist") print({ kind: "ok", text: a.allDone });
+      }),
+    []
+  );
 
   // Sempre mostra a última linha.
   useEffect(() => {

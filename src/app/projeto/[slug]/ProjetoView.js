@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { visitProject } from "@/lib/achievements";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { statusVariant } from "@/lib/status";
@@ -12,6 +14,11 @@ import styles from "./projeto.module.scss";
 export default function ProjetoView({ project }) {
   const { lang, t } = useLanguage();
   useDocumentTitle(`${project.title[lang]} — ${t.projectPage.titleSuffix}`);
+
+  // Conquistas "Curioso" e "Colecionador".
+  useEffect(() => {
+    visitProject(project.slug);
+  }, [project.slug]);
 
   return (
     <>

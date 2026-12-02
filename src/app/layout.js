@@ -3,6 +3,7 @@ import "./globals.scss";
 import { profile } from "@/data/portfolio";
 import { LanguageProvider } from "@/context/LanguageContext";
 import BootScreen from "@/components/BootScreen/BootScreen";
+import AchievementToast from "@/components/Achievements/AchievementToast";
 import { BOOT_INLINE_SCRIPT } from "@/lib/boot";
 import { THEME_INLINE_SCRIPT } from "@/lib/theme";
 
@@ -40,6 +41,10 @@ export default function RootLayout({ children }) {
       <body>
         <LanguageProvider>
           <BootScreen />
+          {/* Antes do conteúdo: os efeitos rodam na ordem da árvore, e o aviso
+              precisa já estar ouvindo quando a página desbloqueia algo ao
+              carregar (ex.: abrir direto a página de um projeto). */}
+          <AchievementToast />
           {children}
         </LanguageProvider>
       </body>

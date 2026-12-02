@@ -55,8 +55,10 @@
   font-weight: 800;
 }
 
+// Some no celular e na faixa do tablet com os links à vista: ali a marca,
+// os seis links, o terminal, o troféu e o idioma não cabem juntos.
 .brandName {
-  @media (max-width: $bp-sm) {
+  @media (max-width: $bp-sm), (min-width: $bp-md + 1) and (max-width: 869px) {
     display: none;
   }
 }
@@ -150,6 +152,11 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  // Terminal, troféu, idioma e menu lado a lado nos celulares estreitos.
+  @media (max-width: $bp-sm) {
+    gap: 0.5rem;
+  }
 }
 
 .langToggle {

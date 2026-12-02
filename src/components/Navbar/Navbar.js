@@ -7,6 +7,8 @@ import { navLinks, profile } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import Console from "@/components/Console/Console";
+import Achievements from "@/components/Achievements/Achievements";
+import { useSectionVisits } from "@/hooks/useSectionVisits";
 import styles from "./Navbar.module.scss";
 
 // Fora do componente: a referência precisa ser estável entre renders.
@@ -27,6 +29,9 @@ export default function Navbar() {
   const observed = useActiveSection(SECTION_IDS);
   const active = isHome ? observed : sectionForPath(pathname);
   const toggleRef = useRef(null);
+
+  // Conquista "Explorador".
+  useSectionVisits(SECTION_IDS, isHome);
 
   // Com o menu aberto, Esc fecha e devolve o foco ao botão que o abriu.
   useEffect(() => {
@@ -89,6 +94,7 @@ export default function Navbar() {
 
         <div className={styles.actions}>
           <Console />
+          <Achievements />
 
           <div
             className={styles.langToggle}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { skills } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
+import { unlock } from "@/lib/achievements";
 import Icones from "@/components/Icones/Icones";
 import styles from "./Skills.module.scss";
 
@@ -46,7 +47,10 @@ export default function Skills() {
                 className={styles.chip}
                 data-active={filter === key}
                 aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
+                onClick={() => {
+                  setFilter(key);
+                  if (key !== "all") unlock("filter");
+                }}
               >
                 {t.skills.filters[key]}
               </button>

@@ -15,6 +15,13 @@ import {
 } from "@/data/portfolio";
 import { translations } from "@/i18n/translations";
 import { readTheme, writeTheme } from "@/lib/theme";
+import {
+  ACHIEVEMENTS,
+  countUnlocked,
+  readAchievements,
+  resetAchievements,
+  unlock,
+} from "@/lib/achievements";
 
 const HOME = "/home/dyego/portfolio";
 
@@ -208,7 +215,7 @@ export const HELP_GROUPS = {
   me: ["whoami", "skills", "education", "projects", "links", "contact"],
   system: ["neofetch", "uptime", "date", "history", "lang", "clear", "exit"],
   files: ["ls", "cat", "cd", "open", "pwd"],
-  fun: ["hacker", "rm", "echo"],
+  fun: ["achievements", "hacker", "rm", "echo"],
 };
 
 // Nomes alternativos (em português e os clássicos do Linux).
@@ -234,6 +241,8 @@ export const ALIASES = {
   dir: "ls",
   abrir: "open",
   cafe: "coffee",
+  conquistas: "achievements",
+  trofeus: "achievements",
 };
 
 export const COMMANDS = {
@@ -393,6 +402,7 @@ export const COMMANDS = {
 
     if (contents[file]) {
       ctx.print(contents[file]());
+      if (file === SECRET) unlock("secret");
     } else if (file === RESUME) {
       ctx.print({ kind: "err", text: fill(ctx.c.binary, { file }) });
     } else if (file === PROJECTS_DIR) {
@@ -467,12 +477,15 @@ export const COMMANDS = {
       return;
     }
 
-    const lines = ctx.printSlowly([
-      ctx.c.hackerOn[0],
-      ctx.c.hackerOn[1],
-      { kind: "ok", text: ctx.c.hackerOn[2] },
-      { kind: "muted", text: ctx.c.hackerOn[3] },
-    ]);
+    const lines = ctx.printSlowly(
+      [
+        ctx.c.hackerOn[0],
+        ctx.c.hackerOn[1],
+        { kind: "ok", text: ctx.c.hackerOn[2] },
+        { kind: "muted", text: ctx.c.hackerOn[3] },
+      ],
+      () => unlock("hacker")
+    );
     // Liga o tema junto com a linha "Acesso concedido".
     ctx.schedule(() => writeTheme("hacker"), lines.delayOf(2));
   },
@@ -487,13 +500,51 @@ export const COMMANDS = {
         "",
         { kind: "ok", text: ctx.c.rmJoke },
       ],
-      () => ctx.setGlitch(false)
+      () => {
+        ctx.setGlitch(false);
+        unlock("rm");
+      }
+    );
+  },
+
+  achievements(ctx, [arg]) {
+    const a = ctx.t.achievements;
+
+    if (arg?.toLowerCase() === "reset") {
+      resetAchievements();
+      ctx.print({ kind: "ok", text: a.terminalReset });
+      return;
+    }
+
+    const state = readAchievements();
+    ctx.print(
+      {
+        kind: "accent",
+        text: fill(a.terminalTitle, {
+          count: countUnlocked(state),
+          total: ACHIEVEMENTS.length,
+        }),
+      },
+      ACHIEVEMENTS.map(({ id }) => {
+        const done = Boolean(state.unlocked[id]);
+        const item = a.items[id];
+        const title = done ? item.title : a.secretTitle;
+
+        return {
+          parts: [
+            { text: done ? "  [x] " : "  [ ] ", kind: done ? "ok" : "muted" },
+            { text: `${title.padEnd(18)} `, kind: done ? undefined : "muted" },
+            { text: done ? item.desc : item.hint, kind: "muted" },
+          ],
+        };
+      })
     );
   },
 
   // Escondidos (fora do help; revelados pelo .segredo.txt).
   sudo(ctx) {
     ctx.print({ kind: "err", text: ctx.c.sudo });
+    unlock("sudo");
   },
 
   coffee(ctx) {
@@ -506,6 +557,7 @@ export const COMMANDS = {
       { kind: "accent", text: "   `----'" },
       { kind: "ok", text: ctx.c.coffee }
     );
+    unlock("coffee");
   },
 };
 
@@ -519,4 +571,5 @@ export const ARG_COMPLETIONS = {
   ls: [PROJECTS_DIR],
   open: [...OPEN_TARGETS],
   lang: ["pt", "en"],
+  achievements: ["reset"],
 };
