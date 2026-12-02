@@ -8,6 +8,8 @@ import {
   ARG_COMPLETIONS,
   COMMANDS,
   COMPLETIONS,
+  OS_NAME,
+  PROMPT,
 } from "./commands";
 import { onUnlock, unlock } from "@/lib/achievements";
 import styles from "./Console.module.scss";
@@ -119,7 +121,7 @@ export default function Console() {
   };
 
   const openConsole = () => {
-    if (!lines.length) print(c.intro);
+    if (!lines.length) print(c.intro.map((text) => text.replace("{os}", OS_NAME)));
     setOpen(true);
   };
 
@@ -151,14 +153,19 @@ export default function Console() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    const wasOpen = openRef.current;
     openRef.current = open;
 
     if (open && !dialog.open) {
       dialog.showModal();
       inputRef.current?.focus();
       unlock("terminal");
-    } else if (!open && dialog.open) {
-      dialog.close();
+    } else if (!open) {
+      if (dialog.open) dialog.close();
+      // Depois do close(), que devolve o foco a quem o tinha antes de abrir
+      // (às vezes o próprio <body>): o foco volta ao botão do terminal,
+      // feche como fechar (×, Esc, exit, Ctrl+D ou clique fora).
+      if (wasOpen) buttonRef.current?.focus({ preventScroll: true });
     }
   }, [open]);
 
@@ -187,6 +194,35 @@ export default function Console() {
   }, [open, busy]);
 
   useEffect(() => cancelTimers, []);
+
+  // Ctrl+D abre o terminal e, aberto, fecha (como o fim de sessão de um
+  // terminal de verdade). O listener é registrado uma vez; a ação mais
+  // recente fica no ref.
+  const toggleRef = useRef(null);
+  useEffect(() => {
+    toggleRef.current = () => {
+      if (open) closeConsole();
+      else openConsole();
+    };
+  });
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (!event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      if (event.key.toLowerCase() !== "d") return;
+
+      // Em outro campo de texto (formulário de contato) o atalho fica quieto.
+      const field = event.target.closest?.("input, textarea, select, [contenteditable]");
+      if (field && field !== inputRef.current) return;
+
+      // Sem isso o navegador abriria a janela de favoritos.
+      event.preventDefault();
+      toggleRef.current?.();
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const run = (raw) => {
     const command = raw.trim();
@@ -218,10 +254,7 @@ export default function Console() {
         setGlitch,
         go,
         clear: () => setLines([]),
-        close: () => {
-          closeConsole();
-          buttonRef.current?.focus();
-        },
+        close: closeConsole,
       },
       args
     );
@@ -306,7 +339,8 @@ export default function Console() {
         onClick={openConsole}
         aria-label={c.open}
         aria-haspopup="dialog"
-        title={c.open}
+        aria-keyshortcuts="Control+D"
+        title={`${c.open} (Ctrl+D)`}
       >
         <TerminalIcon />
       </button>
@@ -346,7 +380,7 @@ export default function Console() {
                 if (line.kind === "cmd") {
                   return (
                     <p key={line.id} className={styles.line}>
-                      <span className={styles.prompt}>$ </span>
+                      <span className={styles.prompt}>{PROMPT}</span>
                       {line.text}
                     </p>
                   );
@@ -372,7 +406,7 @@ export default function Console() {
 
             <label className={styles.inputLine} data-busy={busy}>
               <span className={styles.prompt} aria-hidden="true">
-                ${" "}
+                {PROMPT}
               </span>
               <span className="sr-only">{c.inputLabel}</span>
               <input

@@ -25,6 +25,12 @@ import {
 
 const HOME = "/home/dyego/portfolio";
 
+// Sistema operacional (de mentira) do terminal: boas-vindas e neofetch.
+export const OS_NAME = "DyegOS 1.0";
+
+// Usuário e máquina, como na barra de título e na tela de boot.
+export const PROMPT = "dyego@portfolio:~$ ";
+
 const fill = (text, values) =>
   text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
 
@@ -179,7 +185,7 @@ function neofetchLines(ctx) {
   const info = [
     { text: user, kind: "accent" },
     { text: "-".repeat(user.length), kind: "muted" },
-    [n.os, "Next.js 16 (App Router)"],
+    [n.os, `${OS_NAME} (Next.js 16)`],
     [n.kernel, "React 19"],
     [n.host, "Vercel"],
     [n.shell, "portfolio-sh 1.0"],

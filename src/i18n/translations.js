@@ -48,7 +48,7 @@ export const translations = {
       title: "dyego@portfolio: ~",
       inputLabel: "Digite um comando",
       intro: [
-        "Bem-vindo(a) ao terminal do portfólio.",
+        "Bem-vindo(a) ao {os}, o sistema operacional deste portfólio.",
         "Digite help para ver os comandos.",
       ],
       notFound: "comando não encontrado: {cmd}. Digite help.",
@@ -369,7 +369,7 @@ export const translations = {
       title: "dyego@portfolio: ~",
       inputLabel: "Type a command",
       intro: [
-        "Welcome to the portfolio terminal.",
+        "Welcome to {os}, the operating system of this portfolio.",
         "Type help to see the commands.",
       ],
       notFound: "command not found: {cmd}. Type help.",
