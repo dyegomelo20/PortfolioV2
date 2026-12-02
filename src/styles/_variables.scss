@@ -55,6 +55,11 @@ $color-white: #fff;
 $font-sans: var(--font-geist-sans), system-ui, sans-serif;
 $font-mono: var(--font-geist-mono), monospace;
 
+// Espaçamento: grade de 8px. Margens, paddings e gaps de 16px para cima usam
+// múltiplos de 0.5rem (8px); abaixo disso, múltiplos de 0.25rem (4px), para
+// badges e ajustes finos. Geometria (posição de marcadores, tamanho de ícones)
+// fica fora da regra.
+
 // Layout
 $max-width: 1100px;
 $radius: 14px;

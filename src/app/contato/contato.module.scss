@@ -64,7 +64,7 @@
 }
 
 .lead {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   color: $color-text-muted;
   font-size: 1.1rem;
 }
@@ -85,7 +85,7 @@
 .sectionTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ---------- canais ---------- */
@@ -105,21 +105,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.9rem 1.1rem;
+  padding: 1rem;
   // Sem hover no card: só o botão dentro dele é clicável, e o card
   // reagindo ao mouse prometia um clique que não existe.
 }
 
 .channelInfo {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 .channelLabel {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   font-family: $font-mono;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -156,7 +156,7 @@
   background: translucent($color-primary,0.15);
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 0.75rem;
   color: $color-primary-light;
   font-family: $font-mono;
   font-size: 0.8rem;
@@ -178,7 +178,7 @@
 }
 
 .formNote {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   color: $color-text-muted;
   font-size: 0.9rem;
 }
@@ -186,19 +186,19 @@
 .form {
   @include card;
   display: grid;
-  gap: 1.25rem;
-  padding: 1.75rem;
+  gap: 1.5rem;
+  padding: 2rem;
   box-shadow: 0 30px 80px -45px translucent($color-primary,0.8);
 
   @media (max-width: $bp-sm) {
-    padding: 1.25rem;
+    padding: 1.5rem;
   }
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+  gap: 1.5rem;
 
   @media (max-width: $bp-sm) {
     grid-template-columns: 1fr;
@@ -207,7 +207,7 @@
 
 .field {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-width: 0;
 
   label {
@@ -222,7 +222,7 @@
     background: $color-bg;
     border: 1px solid $color-border-strong;
     border-radius: 10px;
-    padding: 0.75rem 0.9rem;
+    padding: 0.75rem 1rem;
     color: $color-text;
     font: inherit;
     // 16px: abaixo disso o Safari do iPhone dá zoom ao focar o campo.
@@ -256,7 +256,7 @@
 }
 
 .req {
-  margin-left: 0.2rem;
+  margin-left: 0.25rem;
   color: $color-danger;
 }
 
@@ -279,7 +279,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
+  padding: 0.75rem 2rem;
   border: 0;
   border-radius: $radius;
   @include gradient-primary;
@@ -336,7 +336,7 @@
 .result {
   border: 1px dashed $color-primary-light;
   border-radius: $radius;
-  padding: 1.1rem;
+  padding: 1rem;
   font-size: 0.9rem;
   color: $color-text-muted;
 
@@ -357,7 +357,7 @@
 }
 
 .resultIcon {
-  margin-right: 0.35rem;
+  margin-right: 0.25rem;
   font-weight: 700;
 
   [data-variant="success"] & {
@@ -370,8 +370,8 @@
 }
 
 .preview {
-  margin: 0.85rem 0;
-  padding: 0.85rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
   background: $color-bg;
   border-radius: 10px;
   font-family: $font-mono;
@@ -385,5 +385,5 @@
 .resultActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }

@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(1.25rem, 5vw, 3rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
   background: $color-bg;
   cursor: pointer;
   transition: opacity 0.45s ease;

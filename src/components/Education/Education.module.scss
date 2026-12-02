@@ -30,7 +30,7 @@
 
 .item {
   position: relative;
-  padding-left: 2.25rem;
+  padding-left: 2rem;
   padding-bottom: 2rem;
 
   // Linha vertical conectando os pontos.
@@ -57,7 +57,7 @@
     flex-direction: column;
     padding-left: 0;
     padding-bottom: 0;
-    padding-top: 2.25rem;
+    padding-top: 2rem;
 
     // A linha passa a ser horizontal e atravessa o gap até o próximo item.
     &::before {
@@ -85,7 +85,7 @@
 
 .content {
   @include card;
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem;
 
   // Deixa os três cartões da fileira com a mesma altura.
   @media (min-width: $bp-lg) {
@@ -112,7 +112,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   font-family: $font-mono;
-  padding: 0.18rem 0.55rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 999px;
   border: 1px solid;
 
@@ -139,13 +139,13 @@
 }
 
 .institution {
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
   font-weight: 600;
   color: $color-text;
 }
 
 .detail {
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
   color: $color-text-muted;
   font-size: 0.95rem;
 }
